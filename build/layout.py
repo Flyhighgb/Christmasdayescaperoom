@@ -113,6 +113,10 @@ def page(path, title, description, body, crumbs=None, schema=None, active=None, 
 </body>
 </html>
 """
+    # In-content ad slot: before the first FAQ section (filled only after ad consent)
+    body_ad = '<div class="ad-inline no-print" hidden><p class="ad-label">Advertisement</p><div class="ad-inline-box"></div></div>\n'
+    if '<section class="faq">' in html:
+        html = html.replace('<section class="faq">', body_ad + '<section class="faq">', 1)
     html = re.sub(r'href="([^"#:]*?)index\.html', lambda m: 'href="' + (m.group(1) or './'), html)
     d = os.path.join(OUT, path)
     os.makedirs(d, exist_ok=True)

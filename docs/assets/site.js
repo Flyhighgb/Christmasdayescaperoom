@@ -24,10 +24,22 @@
     var sc=document.createElement('script'); sc.async=true; sc.src=AD;
     sc.setAttribute('data-cfasync','false'); sc.setAttribute('fetchpriority','high');
     slot.appendChild(sc);
+    // In-content 300x250 banner, rendered in its own frame
+    var inl=document.querySelector('.ad-inline');
+    if(inl){
+      inl.hidden=false;
+      var f=document.createElement('iframe');
+      f.width=300; f.height=250; f.title='Advertisement'; f.loading='lazy'; f.setAttribute('scrolling','no');
+      f.style.border='0';
+      f.srcdoc='<!DOCTYPE html><html><body style="margin:0">'+
+        '<script>atOptions={"key":"f41daf3c11e4b6e538707a3f13f43d85","format":"iframe","height":250,"width":300,"params":{}};<\/script>'+
+        '<script data-cfasync="false" src="https://bicea.org/22/f41daf3c11e4b6e538707a3f13f43d85"><\/script></body></html>';
+      inl.querySelector('.ad-inline-box').appendChild(f);
+    }
   }
   function apply(v){
     if(v==='yes'){loadAd()}
-    else if(slot){slot.hidden=true}
+    else{ if(slot){slot.hidden=true} var i2=document.querySelector('.ad-inline'); if(i2){i2.hidden=true} }
   }
   if(bar){
     bar.querySelectorAll('[data-consent]').forEach(function(b){

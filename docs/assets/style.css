@@ -166,3 +166,7 @@ input:focus,textarea:focus,select:focus{outline:3px solid rgba(201,162,74,.45);b
 .consent-btns .btn{min-width:120px;justify-content:center}
 .consent-btns [data-consent="no"]{background:var(--pine)}
 .linkbtn{background:none;border:0;padding:0;color:#f3ead7;text-decoration:underline;font:inherit;cursor:pointer}
+
+.ad-inline{margin:32px 0;text-align:center}
+.ad-inline[hidden]{display:none}
+.ad-inline-box{display:flex;justify-content:center;min-height:250px}
