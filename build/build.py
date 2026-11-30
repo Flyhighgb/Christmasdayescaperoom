@@ -1,9 +1,9 @@
 import os, sys
 sys.path.insert(0, os.path.dirname(__file__))
-import pages_main, pages_games, pages_tools, pages_occasions, pages_builder, pages_teamrace
+import pages_main, pages_games, pages_tools, pages_occasions, pages_builder, pages_teamrace, pages_legal
 from layout import DOMAIN, OUT
 
-pages_main.build(); pages_games.build(); pages_tools.build(); pages_occasions.build(); pages_builder.build(); pages_teamrace.build()
+pages_main.build(); pages_games.build(); pages_tools.build(); pages_occasions.build(); pages_builder.build(); pages_teamrace.build(); pages_legal.build()
 
 urls = []
 for root, dirs, files in os.walk(OUT):

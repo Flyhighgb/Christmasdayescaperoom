@@ -92,17 +92,20 @@ def page(path, title, description, body, crumbs=None, schema=None, active=None, 
 <main id="main">
 {body}
 </main>
-<aside class="ad-slot no-print wrap" aria-label="Advertisement">
+<aside class="ad-slot no-print wrap" aria-label="Advertisement" hidden>
 <p class="ad-label">Advertisement</p>
-<script async fetchpriority="high" data-cfasync="false" src="https://bicea.org/21/af6b885ea396346909e7a36ef95cd8ab"></script>
 <div id="container-af6b885ea396346909e7a36ef95cd8ab"></div>
 </aside>
+<div class="consent no-print" id="consent" role="dialog" aria-live="polite" aria-label="Cookie choices" hidden>
+<p><strong>Cookies and ads.</strong> We’d like to show ads to help keep these games free. Our ad partner uses cookies to show and measure them. Is that OK? <a href="{r}privacy/index.html">Privacy and cookies</a></p>
+<div class="consent-btns"><button class="btn small" type="button" data-consent="yes">Accept ads</button><button class="btn small" type="button" data-consent="no">Reject</button></div>
+</div>
 <footer class="site-footer"><div class="wrap">
 <div class="foot-grid">
 <div><h4>Christmas Escape Room</h4><p>Free Christmas escape room games for families, classrooms, care homes and office parties. Made in the UK.</p></div>
 <div><h4>Play</h4><ul><li><a href="{r}play-online/index.html">Play online free</a></li><li><a href="{r}play-online/the-missing-sleigh-key/index.html">The Missing Sleigh Key</a></li><li><a href="{r}play-online/reindeer-team-race/index.html">Team game for Microsoft Teams</a></li><li><a href="{r}play-online/office-party-escape/index.html">Office party escape room</a></li><li><a href="{r}printable/index.html">Printable games</a></li><li><a href="{r}printable/scrooges-safe/index.html">For adults</a> · <a href="{r}printable/elf-academy-final-exam/index.html">Teens</a></li><li><a href="{r}printable/rudolphs-lost-bells/index.html">Toddlers</a> · <a href="{r}printable/christmas-memory-lane/index.html">Care homes</a></li><li><a href="{r}printable/advent-calendar/index.html">Advent</a> · <a href="{r}printable/christmas-eve/index.html">Christmas Eve</a></li><li><a href="{r}printable/boxing-day/index.html">Boxing Day</a> · <a href="{r}printable/new-years-eve/index.html">New Year’s Eve</a></li><li><a href="{r}printable/ks2-classroom/index.html">KS2 classroom</a> · <a href="{r}play-online/ten-minute-christmas-escape-room/index.html">10-minute game</a></li></ul></div>
 <div><h4>Tools</h4><ul><li><a href="{r}tools/escape-room-builder/index.html">Escape room builder</a></li><li><a href="{r}tools/christmas-cipher-maker/index.html">Christmas cipher maker</a></li><li><a href="{r}tools/escape-room-timer/index.html">Escape room timer</a></li><li><a href="{r}tools/certificate-maker/index.html">Certificate maker</a></li></ul></div>
-<div><h4>Guides</h4><ul><li><a href="{r}how-to/make-a-christmas-escape-room/index.html">How to make a Christmas escape room</a></li><li><a href="{r}how-to/christmas-riddles-with-answers/index.html">30 Christmas riddles with answers</a></li><li><a href="{r}about/index.html">About Paul</a></li><li>hello@christmasescaperoom.co.uk</li></ul></div>
+<div><h4>Guides</h4><ul><li><a href="{r}how-to/make-a-christmas-escape-room/index.html">How to make a Christmas escape room</a></li><li><a href="{r}how-to/christmas-riddles-with-answers/index.html">30 Christmas riddles with answers</a></li><li><a href="{r}about/index.html">About Paul</a></li><li><a href="{r}privacy/index.html">Privacy and cookies</a></li><li><button type="button" class="linkbtn" data-consent-open>Cookie settings</button></li><li>hello@christmasescaperoom.co.uk</li></ul></div>
 </div>
 <p class="copyright">© <span id="year">2026</span> Christmas Escape Room · christmasescaperoom.co.uk · Free to use at home, school and work.</p>
 </div></footer>
