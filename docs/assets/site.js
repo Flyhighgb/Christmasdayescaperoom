@@ -24,6 +24,9 @@
     var sc=document.createElement('script'); sc.async=true; sc.src=AD;
     sc.setAttribute('data-cfasync','false'); sc.setAttribute('fetchpriority','high');
     slot.appendChild(sc);
+    // Social Bar (Adsterra), appended at the end of the body
+    var sb=document.createElement('script'); sb.src='https://bicea.org/14/5ec64358a6a2d20eb7f284fc9aeff55b';
+    sb.setAttribute('data-cfasync','false'); document.body.appendChild(sb);
     // In-content 300x250 banner, rendered in its own frame
     var inl=document.querySelector('.ad-inline');
     if(inl){
