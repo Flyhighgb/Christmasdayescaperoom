@@ -155,3 +155,6 @@ input:focus,textarea:focus,select:focus{outline:3px solid rgba(201,162,74,.45);b
 .sheet{border-collapse:collapse;margin:10px auto;width:auto}
 .sheet th,.sheet td{border:1px solid #bdb29b;padding:8px 14px;text-align:center;font-family:ui-monospace,Menlo,monospace;font-size:1.1rem;width:auto}
 .sheet th{background:#e9f0e6}
+
+.ad-slot{margin:40px auto 0;padding-top:16px;border-top:1px solid var(--line);min-height:90px}
+.ad-label{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
