@@ -199,7 +199,7 @@ def build():
 <ol id="ans-list" hidden>{answers}</ol>
 {faq_html(faq)}
 <h2>Try next</h2>
-<ul><li><a href="../office-party-escape/">The Office Party Escape</a>: another free online game for work teams</li><li><a href="../../tools/escape-room-timer/">Escape room timer</a> for the big screen</li><li><a href="../../tools/certificate-maker/">Certificate maker</a> for the winners</li></ul>
+<ul><li><a href="../christmas-team-building-games/">Free Christmas team-building games for work</a>: all our work games compared</li><li><a href="../office-party-escape/">The Office Party Escape</a>: another free online game for work teams</li><li><a href="../../tools/escape-room-timer/">Escape room timer</a> for the big screen</li><li><a href="../../tools/certificate-maker/">Certificate maker</a> for the winners</li></ul>
 </div>
 {js}"""
     schema = {"@type": ["Game", "CreativeWork"], "name": "Reindeer Rescue: Team Race", "url": DOMAIN + "/" + PATH,

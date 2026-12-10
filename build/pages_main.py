@@ -165,6 +165,7 @@ def build():
 <div class="grid">{cards}</div>
 <h2>Playing with family far away or at work</h2>
 <p>Share your screen on a video call and solve the clues together, or send the link to each household and compare times. For a work party, split into teams of 2–6 and use our <a href="../tools/escape-room-timer/index.html">escape room timer</a> on the big screen.</p>
+<p>Organising a work Christmas party? See our <a href="christmas-team-building-games/">free Christmas team-building games for work</a>.</p>
 <p>No printer at home? See <a href="no-printer-christmas-escape-room/index.html">how to run a Christmas escape room without a printer</a>.</p>
 <p>Prefer paper and hiding clues around the house? Try our <a href="../printable/index.html">printable Christmas escape rooms</a>.</p>
 {faq_html(hub_faq)}
