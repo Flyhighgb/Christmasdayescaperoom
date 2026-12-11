@@ -66,7 +66,7 @@ def build():
         ages_min=8, players=(1, 6), minutes=30,
         how_to_play="<li>Press <strong>Start the game</strong>. The timer starts.</li><li>Read the story and solve the puzzle. Type the answer and press <strong>Unlock</strong>.</li><li>Stuck? Press <strong>Need a hint?</strong></li><li>Open all five locks, then make a <a href=\"../../tools/certificate-maker/index.html\">certificate</a> with your time.</li>",
         extra_sections='<h2>Playing over Zoom or FaceTime</h2><p>One person shares their screen and reads the story aloud; everyone else shouts answers. Or send the link to each household, start together and compare finishing times at the end. It works well for grandparents who can’t travel.</p>',
-        related=[("The Office Party Escape", "play-online/office-party-escape/", "harder online game for teams"), ("The Great Pudding Heist", "printable/the-great-pudding-heist/", "printable, hide round the house"), ("Christmas riddles with answers", "how-to/christmas-riddles-with-answers/", "")])
+        related=[("Escape Santa’s Workshop", "play-online/escape-santas-workshop/", "point-and-click: explore 3 rooms and collect items"), ("The Office Party Escape", "play-online/office-party-escape/", "harder online game for teams"), ("The Great Pudding Heist", "printable/the-great-pudding-heist/", "printable, hide round the house"), ("Christmas riddles with answers", "how-to/christmas-riddles-with-answers/", "")])
 
     # ======================================================= ONLINE: OFFICE PARTY
     grid = {("B", 2): "M", ("D", 4): "I", ("A", 1): "N", ("E", 5): "C", ("C", 3): "E"}
