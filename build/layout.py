@@ -80,6 +80,8 @@ def page(path, title, description, body, crumbs=None, schema=None, active=None, 
 {extra_head}<script type="application/ld+json">
 {ld}
 </script>
+<meta name="google-adsense-account" content="ca-pub-3238867925400297">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3238867925400297" crossorigin="anonymous"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>

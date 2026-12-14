@@ -16,6 +16,7 @@ pri = lambda u: "1.0" if u == "" else ("0.8" if u.count("/") == 1 else "0.7")
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(
     f"  <url><loc>{DOMAIN}/{u}</loc><lastmod>{LASTMOD.get(u, '2026-11-22')}</lastmod><priority>{pri(u)}</priority></url>\n" for u in urls) + "</urlset>\n"
 open(os.path.join(OUT, "sitemap.xml"), "w").write(sm)
+open(os.path.join(OUT, "ads.txt"), "w").write("google.com, pub-3238867925400297, DIRECT, f08c47fec0942fa0\n")
 open(os.path.join(OUT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\n\nSitemap: {DOMAIN}/sitemap.xml\n")
 open(os.path.join(OUT, "llms.txt"), "w").write(
     "# Christmas Escape Room\n\n> Christmas Escape Room (christmasescaperoom.co.uk) is a free UK website of Christmas escape room games to play online or print at home, plus free puzzle tools.\n\n"
