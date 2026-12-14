@@ -1,6 +1,6 @@
 """Reusable builders for printable and online escape room game pages."""
 import base64, json
-from layout import page, faq_html, faq_schema, spec_table, DOMAIN, byline, PERSON_ID
+from layout import page, faq_html, faq_schema, spec_table, DOMAIN, byline, PERSON_ID, kit_box
 
 # Paste each Gumroad product URL here once listed; the button appears automatically.
 GUMROAD = {
@@ -94,6 +94,7 @@ def printable_game(*, slug, name, h1, title, description, answer, spec, story, c
 <li>{finale['setup']}</li>
 <li>Start the <a href="../../tools/escape-room-timer/index.html">escape room timer</a> and hand Card 1 to the players.</li>
 </ol>
+{kit_box('little' if ages_min <= 5 else 'standard')}
 {extra_sections}
 <h2>The clue cards</h2>
 </div>

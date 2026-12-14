@@ -34,6 +34,7 @@ def build():
 <li><strong>Cloudflare</strong> manages our domain name (DNS).</li>
 <li><strong>Google Fonts</strong> supplies the heading font, so your browser connects to Google’s servers.</li>
 <li><strong>Google AdSense</strong> serves ads and handles ad consent for visitors in the UK and EU.</li>
+<li><strong>Amazon Associates</strong>: some links to props on Amazon UK are affiliate links. As an Amazon Associate I earn from qualifying purchases. If you click one, Amazon may set cookies to record the referral, under Amazon’s own privacy notice.</li>
 <li><strong>Gumroad</strong> sells our optional print-ready PDFs. If you buy one, Gumroad handles the payment and your details under its own privacy policy. We receive the order details Gumroad provides, such as your email address, to deliver your purchase.</li>
 </ul>
 <p>Some of these providers may process data outside the UK. Where they do, they are responsible for using appropriate safeguards.</p>

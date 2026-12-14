@@ -1,4 +1,4 @@
-from layout import byline, page, faq_html, faq_schema, spec_table, article_schema, DOMAIN
+from layout import byline, page, faq_html, faq_schema, spec_table, article_schema, DOMAIN, kit_box
 
 GAMES = [
     {"name": "The Missing Sleigh Key", "path": "play-online/the-missing-sleigh-key/", "format": "Play online", "icon": "🔑", "for": "Families",
@@ -308,6 +308,7 @@ def build():
 <li><strong>Teenagers and adults:</strong> add a 30-minute limit, a red herring or two, and a combination padlock on the final box.</li>
 <li><strong>Big groups:</strong> make two copies of every clue and run two teams side by side.</li>
 </ul>
+{kit_box('standard', 'Props worth buying')}
 {faq_html(howto_faq)}
 </div>"""
     page(path, "How to Make a Christmas Escape Room at Home (8 Steps)",

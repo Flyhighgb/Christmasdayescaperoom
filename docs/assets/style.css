@@ -159,3 +159,11 @@ input:focus,textarea:focus,select:focus{outline:3px solid rgba(201,162,74,.45);b
 
 .linkbtn{background:none;border:0;padding:0;color:#f3ead7;text-decoration:underline;font:inherit;cursor:pointer}
 
+
+.kit{background:var(--cream);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;margin:28px 0}
+.kit h2{margin-top:0}
+.kit-list{list-style:none;padding:0;margin:12px 0;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.kit-list li{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.kit-ico{font-size:1.5rem;line-height:1}
+.kit-list small{color:var(--muted)}
+.kit-note{font-size:.8rem;color:var(--muted);margin:0}

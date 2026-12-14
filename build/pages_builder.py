@@ -1,5 +1,5 @@
 """Escape room builder: generates a custom printable Christmas escape room."""
-from layout import page, faq_html, faq_schema, DOMAIN, byline
+from layout import page, faq_html, faq_schema, DOMAIN, byline, kit_box
 from pages_tools import app_schema
 
 PLACES = [
@@ -148,6 +148,7 @@ def build():
 <li><strong>Print and hide.</strong> The host sheet tells you exactly where each card goes and every answer.</li>
 <li><strong>Play.</strong> Hand over Card 1, start the <a href="{{R}}tools/escape-room-timer/index.html">timer</a>, and finish with a <a href="{{R}}tools/certificate-maker/index.html">certificate</a>.</li>
 </ol>
+{kit_box('standard', 'Props to go with your escape room')}
 <h2>Puzzles by age</h2>
 <table class="compare"><thead><tr><th>Age</th><th>Puzzle types</th></tr></thead><tbody>
 <tr><td>3–5</td><td>Picture clues</td></tr>

@@ -7,6 +7,35 @@ OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "docs")
 PERSON_ID = DOMAIN + "/about/#paul"
 
 
+AMAZON_TAG = "christmasescaperoom-21"
+AMAZON_NOTE = "As an Amazon Associate I earn from qualifying purchases."
+KITS = {
+    "standard": [("🔒", "3-digit combination padlocks", "small 3 digit combination padlock", "Lock the toolbox, a drawer or the final prize"),
+                 ("📦", "A lockable prize box", "combination lock box", "The big finish: the last code opens the treasure"),
+                 ("🔦", "UV invisible ink pens", "uv invisible ink pen with light", "Write secret clues only a torch can reveal"),
+                 ("✉️", "Christmas envelopes", "christmas envelopes", "Seal each clue card so nobody peeks"),
+                 ("🪙", "Chocolate coins", "chocolate coins christmas", "A treasure everyone can share at the end"),
+                 ("⏳", "A 30-minute sand timer", "30 minute sand timer", "Adds pressure without a screen")],
+    "little": [("🔔", "Craft jingle bells", "craft jingle bells", "Hide real bells to find, perfect for Rudolph’s Lost Bells"),
+               ("⭐", "Christmas reward stickers", "christmas stickers for kids", "A sticker for every clue they solve"),
+               ("✉️", "Christmas envelopes", "christmas envelopes", "Little ones love opening each clue"),
+               ("🪙", "Chocolate coins", "chocolate coins christmas", "Treasure for the end"),
+               ("⏳", "A 10-minute sand timer", "10 minute sand timer", "A gentle race against the sand")],
+}
+
+
+def amazon_url(q):
+    from urllib.parse import quote_plus
+    return f"https://www.amazon.co.uk/s?k={quote_plus(q)}&tag={AMAZON_TAG}"
+
+
+def kit_box(kind="standard", heading="Make it feel like a real escape room"):
+    items = "".join(f'<li><span class="kit-ico" aria-hidden="true">{e}</span><span><a href="{amazon_url(q)}" rel="sponsored nofollow noopener" target="_blank">{n}</a><br><small>{d}</small></span></li>' for e, n, q, d in KITS[kind])
+    return (f'<aside class="kit no-print" aria-label="Optional props"><h2>{heading}</h2>'
+            f'<p>Our games work with just paper, but a few cheap props make it feel like the real thing. All optional:</p>'
+            f'<ul class="kit-list">{items}</ul><p class="kit-note">Links go to Amazon UK. {AMAZON_NOTE}</p></aside>')
+
+
 def byline():
     return ('<p class="byline">By <a href="' + '{R}' + 'about/index.html" rel="author">Paul</a>, creator of Christmas Escape Room · '
             'Updated <time datetime="2026-11-22">22 November 2026</time></p>')
@@ -101,7 +130,7 @@ def page(path, title, description, body, crumbs=None, schema=None, active=None, 
 <div><h4>Tools</h4><ul><li><a href="{r}tools/escape-room-builder/index.html">Escape room builder</a></li><li><a href="{r}tools/christmas-cipher-maker/index.html">Christmas cipher maker</a></li><li><a href="{r}tools/escape-room-timer/index.html">Escape room timer</a></li><li><a href="{r}tools/certificate-maker/index.html">Certificate maker</a></li></ul></div>
 <div><h4>Guides</h4><ul><li><a href="{r}how-to/make-a-christmas-escape-room/index.html">How to make a Christmas escape room</a></li><li><a href="{r}how-to/christmas-riddles-with-answers/index.html">30 Christmas riddles with answers</a></li><li><a href="{r}about/index.html">About Paul</a></li><li><a href="{r}privacy/index.html">Privacy and cookies</a></li><li>hello@christmasescaperoom.co.uk</li></ul></div>
 </div>
-<p class="copyright">© <span id="year">2026</span> Christmas Escape Room · christmasescaperoom.co.uk · Free to use at home, school and work.</p>
+<p class="copyright">© <span id="year">2026</span> Christmas Escape Room · christmasescaperoom.co.uk · Free to use at home, school and work. As an Amazon Associate I earn from qualifying purchases.</p>
 </div></footer>
 <script src="{r}assets/site.js" defer></script>
 </body>
