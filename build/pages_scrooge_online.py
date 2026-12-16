@@ -427,7 +427,7 @@ def build():
               "author": {"@id": PERSON_ID}, "publisher": {"@id": DOMAIN + "/#org"},
               "image": f"{DOMAIN}/assets/og/scrooges-safe-online.png", "datePublished": "2026-12-16", "dateModified": "2026-12-16"}
     page(PATH, "Scrooge’s Safe Online: Free Christmas Escape Room Game",
-         "Play Scrooge’s Safe online free: an animated Christmas Carol escape room. Four ghosts, four puzzles, a new safe every game, a nightly challenge and 3 difficulty levels.",
+         "Play Scrooge’s Safe online free: an animated Christmas Carol escape room with four ghosts, a new safe every game, a nightly challenge and 3 difficulty levels.",
          body, crumbs=[("Play online", "play-online/"), (NAME, PATH)],
          schema=[schema, faq_schema(faq)], active="Play online", extra_head=CSS,
          og_image="assets/og/scrooges-safe-online.png")
