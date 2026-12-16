@@ -16,6 +16,10 @@ KITS = {
                  ("✉️", "Christmas envelopes", "christmas envelopes", "Seal each clue card so nobody peeks"),
                  ("🪙", "Chocolate coins", "chocolate coins christmas", "A treasure everyone can share at the end"),
                  ("⏳", "A 30-minute sand timer", "30 minute sand timer", "Adds pressure without a screen")],
+    "advent": [("🎁", "Escape room advent calendars", "escape room advent calendar", "24 boxed puzzles to open, from the big puzzle-game brands"),
+               ("🧩", "Puzzle advent calendars for adults", "puzzle advent calendar adults", "A brain-teaser behind every door"),
+               ("🧒", "Escape room advent calendars for kids", "kids escape room advent calendar", "Easier boxed puzzles for children"),
+               ("🔐", "Boxed escape room games", "escape room game box family", "Play one in a single evening over Christmas")],
     "little": [("🔔", "Craft jingle bells", "craft jingle bells", "Hide real bells to find, perfect for Rudolph’s Lost Bells"),
                ("⭐", "Christmas reward stickers", "christmas stickers for kids", "A sticker for every clue they solve"),
                ("✉️", "Christmas envelopes", "christmas envelopes", "Little ones love opening each clue"),
@@ -29,10 +33,10 @@ def amazon_url(q):
     return f"https://www.amazon.co.uk/s?k={quote_plus(q)}&tag={AMAZON_TAG}"
 
 
-def kit_box(kind="standard", heading="Make it feel like a real escape room"):
+def kit_box(kind="standard", heading="Make it feel like a real escape room", intro="Our games work with just paper, but a few cheap props make it feel like the real thing. All optional:"):
     items = "".join(f'<li><span class="kit-ico" aria-hidden="true">{e}</span><span><a href="{amazon_url(q)}" rel="sponsored nofollow noopener" target="_blank">{n}</a><br><small>{d}</small></span></li>' for e, n, q, d in KITS[kind])
     return (f'<aside class="kit no-print" aria-label="Optional props"><h2>{heading}</h2>'
-            f'<p>Our games work with just paper, but a few cheap props make it feel like the real thing. All optional:</p>'
+            f'<p>{intro}</p>'
             f'<ul class="kit-list">{items}</ul><p class="kit-note">Links go to Amazon UK. {AMAZON_NOTE}</p></aside>')
 
 

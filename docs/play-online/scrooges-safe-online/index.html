@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scrooge’s Safe Online: Free Christmas Escape Room Game</title>
+<meta name="description" content="Play Scrooge’s Safe online free: an animated Christmas Carol escape room. Four ghosts, four puzzles, a new safe every game, a nightly challenge and 3 difficulty levels.">
+<link rel="canonical" href="https://christmasescaperoom.co.uk/play-online/scrooges-safe-online/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Christmas Escape Room">
+<meta property="og:title" content="Scrooge’s Safe Online: Free Christmas Escape Room Game">
+<meta property="og:description" content="Play Scrooge’s Safe online free: an animated Christmas Carol escape room. Four ghosts, four puzzles, a new safe every game, a nightly challenge and 3 difficulty levels.">
+<meta property="og:url" content="https://christmasescaperoom.co.uk/play-online/scrooges-safe-online/">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image" content="https://christmasescaperoom.co.uk/assets/og/scrooges-safe-online.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://christmasescaperoom.co.uk/assets/og/scrooges-safe-online.png">
+<meta name="author" content="Paul">
+<meta name="theme-color" content="#0c2a22">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+<style>
+.ss{background:#120c08;color:#f3e9d6;border-radius:22px;padding:14px;margin-top:28px;box-shadow:0 18px 40px rgba(0,0,0,.25);position:relative;overflow:hidden}
+.ss a{color:#ffd98a}
+.ss h2,.ss h3{color:#ffe7b0;font-family:var(--serif,Georgia,serif)}
+.ss-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:2px 4px 10px}
+.ss-chip{display:inline-flex;align-items:center;gap:6px;background:#2a1d14;border:1px solid #4a3424;border-radius:999px;padding:4px 12px;font-size:.9rem;font-variant-numeric:tabular-nums}
+.ss-btn{font:600 .95rem var(--sans);border:0;border-radius:999px;padding:10px 18px;cursor:pointer;background:#c9a24a;color:#1d1a16;transition:transform .15s,background .15s}
+.ss-btn:hover{transform:translateY(-1px);background:#e0b95c}
+.ss-btn.ghost{background:transparent;color:#f3e9d6;border:1px solid #6b4d34}
+.ss-btn.small{padding:6px 12px;font-size:.85rem}
+.ss-btn:disabled{opacity:.45;cursor:default;transform:none}
+.ss-scene{border-radius:14px;overflow:hidden;line-height:0;position:relative;background:#000}
+.ss-scene svg{width:100%;height:auto;display:block}
+.ss-say{background:#2a1d14;border:1px solid #4a3424;border-radius:14px;padding:12px 16px;margin-top:10px;min-height:64px}
+.ss-say .who{font-weight:800;color:#ffd98a;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase}
+.ss-say .txt{font-family:var(--serif,Georgia,serif);font-size:1.1rem;line-height:1.5}
+.ss-puz{background:#fbf3e2;color:#1d1a16;border-radius:14px;padding:16px;margin-top:10px;animation:ssup .5s ease both}
+.ss-puz h3{color:#5a1f12;margin:0 0 6px}
+.ss-puz .msg{min-height:1.4em;font-weight:700;margin:8px 0 0}
+.ss-puz .msg.good{color:#1f6b45}.ss-puz .msg.bad{color:#b3263a}
+.ss-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.ss-in{font:700 1.3rem var(--sans);letter-spacing:.2em;text-transform:uppercase;padding:8px 12px;border:2px solid #c9b48a;border-radius:10px;width:11em;max-width:100%;background:#fff}
+.ss-ledger{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.ss-ledger .slot{background:#2a1d14;border:1px dashed #6b4d34;border-radius:10px;padding:6px 10px;font-size:.85rem;min-width:120px}
+.ss-ledger .slot b{display:block;font-size:1.4rem;color:#ffd98a;font-family:var(--serif,Georgia,serif)}
+.ss-ledger .slot.got{border-style:solid;border-color:#c9a24a;animation:sspop .6s ease}
+.ss-links{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:10px 0}
+.ss-link{width:46px;height:58px;border:5px solid #8a8f96;border-radius:22px;display:grid;place-items:center;font:800 1.4rem var(--sans);color:#1d1a16;background:#eef0f2;animation:ssswing 2.4s ease-in-out infinite;transform-origin:50% -10px}
+.ss-link:nth-child(2n){animation-delay:-.6s}.ss-link:nth-child(3n){animation-delay:-1.2s}
+.ss-wheel{overflow-x:auto;margin-top:8px;padding-bottom:4px}
+.ss-strip{display:flex;font:700 .95rem var(--mono,monospace)}
+.ss-strip span{flex:0 0 26px;text-align:center;padding:4px 0;border:1px solid #e0d2b4;background:#fff}
+.ss-strip.bot span{background:#fdeed0;transition:transform .35s cubic-bezier(.3,1.4,.6,1)}
+.ss-strip.top span{background:#e9eef3}
+.ss-glyphs{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:10px 0}
+.ss-glyphs svg{width:44px;height:44px;background:#fff;border:1px solid #e0d2b4;border-radius:6px}
+.ss-key{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:6px;margin-top:8px}
+.ss-key div{text-align:center;font:700 .8rem var(--sans);background:#fff;border:1px solid #e0d2b4;border-radius:6px;padding:3px}
+.ss-key svg{width:30px;height:30px;display:block;margin:0 auto}
+.ss-feast{background:linear-gradient(#8b2a1e,#6d1f16);border-radius:16px;padding:16px;display:flex;flex-wrap:wrap;gap:6px;justify-content:center;font-size:2rem;box-shadow:inset 0 -12px 0 rgba(0,0,0,.18)}
+.ss-feast span{display:inline-block;animation:ssbob 2.6s ease-in-out infinite}
+.ss-bells{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:10px;max-width:420px}
+.ss-bell{aspect-ratio:1;border-radius:18px;border:3px solid rgba(0,0,0,.25);font-size:2rem;cursor:pointer;transition:transform .1s,filter .1s,box-shadow .1s;filter:brightness(.7)}
+.ss-bell.lit{filter:brightness(1.25);transform:scale(1.08);box-shadow:0 0 24px currentColor}
+.ss-bell:disabled{cursor:default}
+.ss-safe{display:flex;gap:10px;justify-content:center;margin:14px 0;perspective:600px}
+.ss-tum{background:#2f3439;border-radius:12px;padding:6px;text-align:center;box-shadow:inset 0 0 10px #000}
+.ss-tum button{display:block;width:52px;border:0;background:#4a5056;color:#fff;border-radius:8px;font-size:1rem;cursor:pointer;padding:4px}
+.ss-tum .win{height:56px;overflow:hidden;margin:6px 0;background:#e9e1cf;border-radius:6px;position:relative}
+.ss-tum .roll{transition:transform .35s cubic-bezier(.3,1.3,.6,1)}
+.ss-tum .roll div{height:56px;line-height:56px;font:800 2rem var(--mono,monospace);color:#1d1a16}
+.ss-shake{animation:ssshake .45s}
+.ss-door{transform-box:fill-box;transform-origin:100% 50%;animation:ssdoor 1.2s cubic-bezier(.3,1.3,.6,1) both}
+@keyframes ssdoor{from{transform:scaleX(-1.9)}to{transform:scaleX(1)}}
+.ss-start{padding:8px 6px}
+.ss-modes{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));margin:12px 0}
+.ss-modes button{text-align:left;font:inherit;color:#f3e9d6;background:#2a1d14;border:2px solid #4a3424;border-radius:14px;padding:12px;cursor:pointer;transition:border-color .15s,transform .15s}
+.ss-modes button:hover,.ss-modes button:focus{border-color:#c9a24a;transform:translateY(-2px)}
+.ss-modes strong{display:block;color:#ffd98a;font-size:1.05rem}
+.ss-modes small{display:block;color:#cdbfa6;margin-top:4px}
+.ss-badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.ss-badge{display:flex;gap:8px;align-items:center;background:#2a1d14;border:1px solid #4a3424;border-radius:12px;padding:6px 10px;font-size:.82rem;max-width:240px}
+.ss-badge i{font-style:normal;font-size:1.4rem}
+.ss-badge.locked{opacity:.38;filter:grayscale(1)}
+.ss-badge.new{border-color:#ffd98a;animation:sspop .8s ease}
+.ss-tabs{display:flex;gap:6px;margin:6px 0 4px}
+.ss-tabs button{font:600 .85rem var(--sans);border:1px solid #6b4d34;background:transparent;color:#f3e9d6;border-radius:999px;padding:5px 12px;cursor:pointer}
+.ss-tabs button[aria-pressed=true]{background:#c9a24a;color:#1d1a16;border-color:#c9a24a}
+.ss-win{text-align:center;padding:10px}
+.ss-stars{font-size:2.6rem;letter-spacing:.1em}
+.ss-stars span{display:inline-block;animation:sspop .6s ease both}
+.ss-stars span:nth-child(2){animation-delay:.25s}.ss-stars span:nth-child(3){animation-delay:.5s}
+.ss-coin{position:absolute;top:-30px;font-size:1.6rem;animation:ssfall linear forwards;pointer-events:none;z-index:3}
+#ss-ghost{transition:opacity 1.2s ease,transform 1.2s ease;opacity:0;transform:translateY(30px)}
+#ss-ghost.in{opacity:.96;transform:translateY(0)}
+#ss-ghost.in .float{animation:ssfloat 3.4s ease-in-out infinite}
+.ss-flame{transform-box:fill-box;transform-origin:50% 100%;animation:ssflick .18s ease-in-out infinite alternate}
+.ss-flame.b{animation-duration:.23s;animation-delay:-.1s}.ss-flame.c{animation-duration:.31s}
+.ss-snow circle{animation:sssnow linear infinite}
+#ss-pend{transform-box:view-box;transform-origin:285px 150px;animation:sspend 2s ease-in-out infinite alternate}
+#ss-hh,#ss-mh{transform-box:view-box;transform-origin:285px 118px;transition:transform 1.6s cubic-bezier(.4,1.6,.5,1)}
+#ss-glow{animation:ssglow 4s ease-in-out infinite}
+@keyframes ssflick{from{transform:scale(1,1)}to{transform:scale(.88,1.12)}}
+@keyframes sssnow{from{transform:translateY(-20px)}to{transform:translateY(170px)}}
+@keyframes sspend{from{transform:rotate(-12deg)}to{transform:rotate(12deg)}}
+@keyframes ssfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@keyframes ssglow{0%,100%{opacity:.55}50%{opacity:.75}}
+@keyframes ssup{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes sspop{0%{transform:scale(.4);opacity:0}70%{transform:scale(1.15);opacity:1}100%{transform:scale(1)}}
+@keyframes ssswing{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+@keyframes ssbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes ssshake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+@keyframes ssfall{to{transform:translateY(900px) rotate(540deg)}}
+@media (prefers-reduced-motion:reduce){.ss *,.ss *::before{animation:none!important;transition:none!important}}
+</style><script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://christmasescaperoom.co.uk/#org",
+   "name": "Christmas Escape Room",
+   "url": "https://christmasescaperoom.co.uk/",
+   "description": "Christmas Escape Room (christmasescaperoom.co.uk) is a free UK site of Christmas escape room games to play online or print at home, plus puzzle tools.",
+   "email": "hello@christmasescaperoom.co.uk",
+   "founder": {
+    "@id": "https://christmasescaperoom.co.uk/about/#paul"
+   },
+   "logo": "https://christmasescaperoom.co.uk/assets/favicon.svg"
+  },
+  {
+   "@type": "Person",
+   "@id": "https://christmasescaperoom.co.uk/about/#paul",
+   "name": "Paul",
+   "url": "https://christmasescaperoom.co.uk/about/",
+   "jobTitle": "Creator and puzzle writer, Christmas Escape Room",
+   "worksFor": {
+    "@id": "https://christmasescaperoom.co.uk/#org"
+   }
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://christmasescaperoom.co.uk/#site",
+   "name": "Christmas Escape Room",
+   "url": "https://christmasescaperoom.co.uk/",
+   "publisher": {
+    "@id": "https://christmasescaperoom.co.uk/#org"
+   },
+   "inLanguage": "en-GB"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://christmasescaperoom.co.uk/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Play online",
+     "item": "https://christmasescaperoom.co.uk/play-online/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Scrooge’s Safe Online",
+     "item": "https://christmasescaperoom.co.uk/play-online/scrooges-safe-online/"
+    }
+   ]
+  },
+  {
+   "@type": [
+    "Game",
+    "CreativeWork"
+   ],
+   "name": "Scrooge’s Safe Online",
+   "url": "https://christmasescaperoom.co.uk/play-online/scrooges-safe-online/",
+   "description": "A free animated online Christmas escape room based on A Christmas Carol, with randomised puzzles, a nightly safe, three difficulty levels and badges.",
+   "genre": [
+    "Escape room",
+    "Puzzle"
+   ],
+   "gamePlatform": "Web browser",
+   "isAccessibleForFree": true,
+   "inLanguage": "en-GB",
+   "typicalAgeRange": "9-",
+   "timeRequired": "PT15M",
+   "numberOfPlayers": {
+    "@type": "QuantitativeValue",
+    "minValue": 1,
+    "maxValue": 6
+   },
+   "isBasedOn": {
+    "@type": "Book",
+    "name": "A Christmas Carol",
+    "author": {
+     "@type": "Person",
+     "name": "Charles Dickens"
+    }
+   },
+   "author": {
+    "@id": "https://christmasescaperoom.co.uk/about/#paul"
+   },
+   "publisher": {
+    "@id": "https://christmasescaperoom.co.uk/#org"
+   },
+   "image": "https://christmasescaperoom.co.uk/assets/og/scrooges-safe-online.png",
+   "datePublished": "2026-12-16",
+   "dateModified": "2026-12-16"
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Is there a Scrooge escape room you can play online?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Scrooge’s Safe Online is a free Christmas escape room based on A Christmas Carol that you play in your browser. Four ghosts each set you a puzzle, and their numbers open Scrooge’s safe. There’s no download, sign-up or payment."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How long does it take?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Most players finish in 8–15 minutes. On Scrooge difficulty you have 20 minutes before the candle burns out, and each hint burns it a minute faster."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is it different every time?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. The words, the feast, the bell order and the safe code change every game. There is also a nightly safe that is the same for everyone that day, so you can compare times with friends."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What age is it for?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Apprentice mode suits ages 9 and up, Clerk suits ages 12 and up, and Scrooge difficulty is for teenagers and adults. Younger children can play with a grown-up."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can we play it as a team or over Zoom or Microsoft Teams?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. One person shares their screen and everyone calls out answers. For a work Christmas party, give everyone the nightly safe and compare finishing times, or see our Christmas team-building games for work."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Do I need to know A Christmas Carol?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. Everything you need is in the game. Knowing the story helps with the final safe, where the numbers go in the order the ghosts visit Scrooge: Jacob Marley first, then the ghosts of Christmas Past, Present and Yet to Come."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is there a printable version?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Scrooge’s Safe is also a free printable escape room for adults and teens, with a pigpen cipher, mirror writing, a Caesar shift and a logic lock to hide around the house."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+<meta name="google-adsense-account" content="ca-pub-3238867925400297">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3238867925400297" crossorigin="anonymous"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="logo" href="../../"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="13" width="22" height="16" rx="3" fill="#b3263a"/><path d="M10 13V9a6 6 0 0 1 12 0v4" fill="none" stroke="#c9a24a" stroke-width="3"/><circle cx="16" cy="20" r="2.4" fill="#fbf6ec"/><rect x="15" y="21" width="2" height="4" fill="#fbf6ec"/></svg><span>Christmas Escape Room</span></a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Main"><a href="../../play-online/" aria-current="page">Play online</a><a href="../../printable/">Printable</a><a href="../../tools/">Tools</a><a href="../../how-to/make-a-christmas-escape-room/">How to</a><a href="../../about/">About</a></nav>
+</div></header>
+<nav class="crumbs wrap" aria-label="Breadcrumb"><ol><li><a href="../../">Home</a></li><li><a href="../../play-online/">Play online</a></li><li aria-current="page">Scrooge’s Safe Online</li></ol></nav>
+<main id="main">
+
+<div class="wrap narrow">
+<p class="eyebrow">Play online · Free · A Christmas Carol</p>
+<h1>Scrooge’s Safe Online: an animated Christmas escape room</h1>
+<p class="byline">By <a href="../../about/" rel="author">Paul</a>, creator of Christmas Escape Room · Updated <time datetime="2026-11-22">16 December 2026</time></p>
+<p class="answer">Scrooge’s Safe Online is a free animated Christmas escape room based on A Christmas Carol. On Christmas Eve, 1843, four ghosts visit Scrooge. Each one sets a puzzle (a chain cipher, a pigpen code, a feast to count and a bell memory test) and gives you a number to open his safe. Every safe is different, it takes 8–15 minutes and there are three difficulty levels.</p>
+<table class="spec"><tbody><tr><th scope="row">Players</th><td>1–6 (share one screen)</td></tr><tr><th scope="row">Ages</th><td>9+ (Apprentice), 12+ (Clerk), teens and adults (Scrooge)</td></tr><tr><th scope="row">Time</th><td>8–15 minutes</td></tr><tr><th scope="row">Replay</th><td>New puzzles every game, plus a nightly safe</td></tr><tr><th scope="row">Works on</th><td>Phone, tablet or computer</td></tr><tr><th scope="row">Cost</th><td>Free, no sign-up</td></tr></tbody></table>
+
+<section class="ss" id="ss" aria-label="Scrooge’s Safe online game">
+<div class="ss-bar"><strong style="font-family:var(--serif,Georgia,serif);color:#ffe7b0">🔐 Scrooge’s Safe</strong>
+<span><span class="ss-chip" id="ss-timer" hidden>⏱ <span id="ss-clock">00:00</span></span>
+<button class="ss-btn ghost small" id="ss-hint" hidden>💡 Hint</button>
+<button class="ss-btn ghost small" id="ss-mute" aria-pressed="false">🔔 Sound on</button></span></div>
+<div class="ss-scene" id="ss-scene"></div>
+<div id="ss-start" class="ss-start"></div>
+<div id="ss-play" hidden>
+<div class="ss-say" aria-live="polite"><div class="who" id="ss-who"></div><div class="txt" id="ss-txt"></div></div>
+<div id="ss-puz"></div>
+<div class="ss-ledger" id="ss-ledger" aria-label="Numbers the ghosts gave you"></div>
+</div>
+<div id="ss-end" hidden></div>
+</section>
+<h2>How to play</h2>
+<ol class="steps">
+<li><strong>Choose tonight’s safe or a random safe</strong>, then pick Apprentice, Clerk or Scrooge.</li>
+<li><strong>Meet the four ghosts.</strong> The clock strikes and each spirit appears with a puzzle.</li>
+<li><strong>Solve each puzzle</strong> to get a number. It’s written in your ledger under the ghost’s name.</li>
+<li><strong>Open the safe</strong> by putting the numbers in the order the ghosts visited.</li>
+<li><strong>Earn stars and badges</strong>, share your time and try to beat it tomorrow.</li>
+</ol>
+
+<h2>The four ghosts and their puzzles</h2>
+<table class="compare"><thead><tr><th>Hour</th><th>Ghost</th><th>Puzzle</th></tr></thead><tbody>
+<tr><td>Midnight</td><td>⛓️ Jacob Marley</td><td>Undo the letters on his chain with a sliding letter strip (a Caesar shift)</td></tr>
+<tr><td>1 o’clock</td><td>🕯️ The Ghost of Christmas Past</td><td>Read the pigpen code scratched into young Ebenezer’s school desk</td></tr>
+<tr><td>2 o’clock</td><td>🎄 The Ghost of Christmas Present</td><td>Count the food on the Cratchits’ table and do the sum</td></tr>
+<tr><td>3 o’clock</td><td>💀 The Ghost of Christmas Yet to Come</td><td>Watch the church bells ring, then repeat the order from memory</td></tr>
+</tbody></table>
+
+<h2>Difficulty levels</h2>
+<table class="compare"><thead><tr><th>Level</th><th>Best for</th><th>What changes</th></tr></thead><tbody>
+<tr><td>🧒 Apprentice</td><td>Ages 9+, families</td><td>Small letter shifts, short words, simple sums, 4 bells; the safe order is spelled out</td></tr>
+<tr><td>🎩 Clerk</td><td>Ages 12+</td><td>Bigger shifts, two-step sums, 5 bells</td></tr>
+<tr><td>🕯️ Scrooge</td><td>Teens and adults</td><td>A 20-minute candle that burns down, the pigpen key hidden, longer words, harder sums and 7 bells; each hint burns the candle a minute faster</td></tr>
+</tbody></table>
+
+<h2>Why you’ll want to play again</h2>
+<ul>
+<li><strong>A new safe every time.</strong> The words, the feast, the bells and the code are different in every game.</li>
+<li><strong>Tonight’s safe.</strong> Everyone in the world gets the same safe each day, so you can race your family, class or office.</li>
+<li><strong>Stars and best times.</strong> Get 3 stars by finishing with no hints inside the target time.</li>
+<li><strong>Seven badges to collect</strong>, from “Bah, Humbug!” to “God Bless Us, Every One”.</li>
+</ul>
+<p>Your times and badges are saved on your own device. Nothing is sent anywhere and there’s nothing to sign up for.</p>
+
+<h2>Playing with a family, class or team</h2>
+<p>Put the game on the TV or share your screen on a video call and let everyone shout out answers. Teachers can run Apprentice mode on the classroom whiteboard alongside A Christmas Carol in English lessons. For work, everyone plays tonight’s safe on their own and posts their time in the chat, or see our <a href="../christmas-team-building-games/">Christmas team-building games for work</a>.</p>
+<p>Prefer paper? <a href="../../printable/scrooges-safe/">Scrooge’s Safe</a> is also a free printable escape room for adults, with clue cards to hide around the house.</p>
+<section class="faq"><h2>Frequently asked questions</h2><details><summary>Is there a Scrooge escape room you can play online?</summary><p>Yes. Scrooge’s Safe Online is a free Christmas escape room based on A Christmas Carol that you play in your browser. Four ghosts each set you a puzzle, and their numbers open Scrooge’s safe. There’s no download, sign-up or payment.</p></details><details><summary>How long does it take?</summary><p>Most players finish in 8–15 minutes. On Scrooge difficulty you have 20 minutes before the candle burns out, and each hint burns it a minute faster.</p></details><details><summary>Is it different every time?</summary><p>Yes. The words, the feast, the bell order and the safe code change every game. There is also a nightly safe that is the same for everyone that day, so you can compare times with friends.</p></details><details><summary>What age is it for?</summary><p>Apprentice mode suits ages 9 and up, Clerk suits ages 12 and up, and Scrooge difficulty is for teenagers and adults. Younger children can play with a grown-up.</p></details><details><summary>Can we play it as a team or over Zoom or Microsoft Teams?</summary><p>Yes. One person shares their screen and everyone calls out answers. For a work Christmas party, give everyone the nightly safe and compare finishing times, or see our Christmas team-building games for work.</p></details><details><summary>Do I need to know A Christmas Carol?</summary><p>No. Everything you need is in the game. Knowing the story helps with the final safe, where the numbers go in the order the ghosts visit Scrooge: Jacob Marley first, then the ghosts of Christmas Past, Present and Yet to Come.</p></details><details><summary>Is there a printable version?</summary><p>Yes. Scrooge’s Safe is also a free printable escape room for adults and teens, with a pigpen cipher, mirror writing, a Caesar shift and a logic lock to hide around the house.</p></details></section>
+<h2>Try next</h2>
+<ul>
+<li><a href="../escape-santas-workshop/">Escape Santa’s Workshop</a>: point-and-click, explore 3 rooms</li>
+<li><a href="../office-party-escape/">The Office Party Escape</a>: for work teams</li>
+<li><a href="../reindeer-team-race/">Reindeer Rescue: Team Race</a>: teams with a free leaderboard</li>
+<li><a href="../../printable/scrooges-safe/">Scrooge’s Safe (printable)</a>: the 45–60 minute version</li>
+</ul>
+</div>
+<script>
+(function(){
+var R=document.getElementById('ss'),$=function(i){return document.getElementById(i)};
+var URLP='christmasescaperoom.co.uk/play-online/scrooges-safe-online/';
+function ld(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
+function sv(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+var ST=ld('ss-stats',{plays:0,wins:{},best:{},badges:[],days:{}});ST.days=ST.days||{};ST.badges=ST.badges||[];ST.best=ST.best||{};ST.wins=ST.wins||{};
+var muted=ld('ss-mute',false);
+// ---------- random ----------
+function hs(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
+function rng(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function pick(r,a){return a[Math.floor(r()*a.length)]}
+function ri(r,a,b){return a+Math.floor(r()*(b-a+1))}
+function today(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function prettyDay(){return new Date().toLocaleDateString('en-GB',{day:'numeric',month:'short'})}
+// ---------- sound ----------
+var AC=null;
+function tone(f,d,type,vol,delay){if(muted)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();var t=AC.currentTime+(delay||0),o=AC.createOscillator(),g=AC.createGain();o.type=type||'sine';o.frequency.value=f;g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(vol||.2,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+d+.05)}catch(e){}}
+function bong(n){for(var i=0;i<n;i++){tone(196,2.2,'sine',.3,i*.9);tone(392,1.6,'sine',.12,i*.9);tone(587,1,'triangle',.05,i*.9)}}
+function yay(){[523,659,784,1047].forEach(function(f,i){tone(f,.35,'triangle',.18,i*.11)})}
+function nope(){tone(140,.35,'sawtooth',.06)}
+var NOTES=[392,494,587,698];
+function setMute(m){muted=m;sv('ss-mute',m);var b=$('ss-mute');b.textContent=m?'🔕 Sound off':'🔔 Sound on';b.setAttribute('aria-pressed',m?'true':'false')}
+$('ss-mute').onclick=function(){setMute(!muted)};setMute(muted);
+// ---------- scene ----------
+function flame(x,y,s,cls){return '<path class="ss-flame '+(cls||'')+'" d="M'+x+' '+y+' q'+(-6*s)+' '+(-10*s)+' 0 '+(-22*s)+' q'+(6*s)+' '+(12*s)+' 0 '+(22*s)+'z" fill="#ffcc4d"/>'}
+function scene(){
+ var snow='';for(var i=0;i<26;i++){var x=565+((i*37)%160),d=(4+(i%5)*1.3).toFixed(1),dl=(-(i*0.7)%6).toFixed(1);snow+='<circle cx="'+x+'" cy="'+(45+(i*13)%30)+'" r="'+(1.2+(i%3)*.6)+'" fill="#fff" style="animation-duration:'+d+'s;animation-delay:'+dl+'s"/>'}
+ return '<svg viewBox="0 0 800 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Scrooge’s dark bedroom on Christmas Eve: a fireplace, a grandfather clock, a candle and an iron safe">'+
+ '<defs><radialGradient id="ss-vig" cx="50%" cy="55%" r="70%"><stop offset="55%" stop-color="#000" stop-opacity="0"/><stop offset="100%" stop-color="#000" stop-opacity=".75"/></radialGradient>'+
+ '<radialGradient id="ss-fireglow" cx="15%" cy="70%" r="45%"><stop offset="0%" stop-color="#ff9a3c" stop-opacity=".45"/><stop offset="100%" stop-color="#ff9a3c" stop-opacity="0"/></radialGradient>'+
+ '<radialGradient id="ss-gh" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#fff" stop-opacity=".9"/><stop offset="100%" stop-color="#fff" stop-opacity="0"/></radialGradient>'+
+ '<clipPath id="ss-win"><rect x="560" y="40" width="170" height="150"/></clipPath>'+
+ '<pattern id="ss-paper" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="40" height="40" fill="#3b2a1e"/><path d="M20 4 l4 8 -4 8 -4 -8z" fill="#46321f"/></pattern></defs>'+
+ '<rect width="800" height="420" fill="url(#ss-paper)"/>'+
+ '<rect y="335" width="800" height="85" fill="#2a1a0f"/><g stroke="#1d1209" stroke-width="2">'+[355,378,401].map(function(y){return '<line x1="0" y1="'+y+'" x2="800" y2="'+y+'"/>'}).join('')+'</g>'+
+ // window
+ '<rect x="560" y="40" width="170" height="150" fill="#0b1830"/><circle cx="690" cy="78" r="20" fill="#f3ecd2"/><g clip-path="url(#ss-win)" class="ss-snow">'+snow+'</g>'+
+ '<rect x="556" y="36" width="178" height="158" fill="none" stroke="#5a3b22" stroke-width="9"/><line x1="645" y1="40" x2="645" y2="190" stroke="#5a3b22" stroke-width="6"/><line x1="560" y1="115" x2="730" y2="115" stroke="#5a3b22" stroke-width="6"/>'+
+ '<path d="M548 30 h196 v14 h-196z" fill="#6b1d1d"/><path d="M548 44 q20 120 0 170 h22 q-10 -90 0 -170z M744 44 q-20 120 0 170 h-22 q10 -90 0 -170z" fill="#7d2020"/>'+
+ // fireplace
+ '<rect x="30" y="195" width="190" height="145" fill="#6b6158"/><rect x="20" y="183" width="210" height="16" fill="#4a3f37"/><path d="M62 340 V260 a63 58 0 0 1 126 0 V340z" fill="#140b06"/>'+
+ '<g>'+flame(110,335,2.2)+flame(126,336,2.8,'b')+flame(142,335,2,'c')+flame(118,336,1.4,'c')+'<path d="M90 336 h70 v6 h-70z" fill="#3a2414"/></g>'+
+ '<rect width="800" height="420" fill="url(#ss-fireglow)" id="ss-glow"/>'+
+ // clock
+ '<rect x="250" y="62" width="70" height="275" rx="6" fill="#4a2c17" stroke="#2c190c" stroke-width="3"/><rect x="243" y="56" width="84" height="16" rx="4" fill="#5a3519"/>'+
+ '<circle cx="285" cy="118" r="28" fill="#efe3c6" stroke="#c9a24a" stroke-width="4"/>'+[0,1,2,3,4,5,6,7,8,9,10,11].map(function(i){var a=i*Math.PI/6;return '<circle cx="'+(285+22*Math.sin(a)).toFixed(1)+'" cy="'+(118-22*Math.cos(a)).toFixed(1)+'" r="1.8" fill="#333"/>'}).join('')+
+ '<line id="ss-hh" x1="285" y1="118" x2="285" y2="102" stroke="#1d1a16" stroke-width="4" stroke-linecap="round" style="transform:rotate(330deg)"/>'+
+ '<line id="ss-mh" x1="285" y1="118" x2="285" y2="96" stroke="#1d1a16" stroke-width="2.5" stroke-linecap="round" style="transform:rotate(300deg)"/><circle cx="285" cy="118" r="3" fill="#1d1a16"/>'+
+ '<rect x="263" y="158" width="44" height="150" fill="#1c0f07"/><g id="ss-pend"><line x1="285" y1="150" x2="285" y2="262" stroke="#c9a24a" stroke-width="2"/><circle cx="285" cy="270" r="11" fill="#c9a24a"/></g>'+
+ // table + candle
+ '<rect x="380" y="300" width="150" height="12" fill="#5a3519"/><rect x="392" y="312" width="10" height="28" fill="#4a2c17"/><rect x="508" y="312" width="10" height="28" fill="#4a2c17"/>'+
+ '<g id="ss-candle"><rect id="ss-wax" x="447" y="250" width="16" height="50" fill="#efe6d0"/><ellipse cx="455" cy="300" rx="20" ry="5" fill="#b08d57"/><g id="ss-cflame">'+flame(455,248,1.1)+'<circle cx="455" cy="236" r="22" fill="#ffcc4d" opacity=".12"/></g></g>'+
+ '<rect x="478" y="290" width="34" height="10" fill="#e8dcc0"/><rect x="480" y="282" width="30" height="8" fill="#f3ead6"/>'+
+ // safe
+ '<g id="ss-safeimg"><rect x="600" y="228" width="150" height="112" rx="8" fill="#3a3f44" stroke="#22262a" stroke-width="4"/><rect x="612" y="240" width="126" height="88" rx="5" fill="#454b51"/>'+
+ '<circle cx="675" cy="284" r="24" fill="#22262a"/><circle cx="675" cy="284" r="18" fill="#c9a24a"/><line x1="675" y1="268" x2="675" y2="276" stroke="#22262a" stroke-width="3"/>'+
+ '<rect x="712" y="272" width="10" height="26" rx="4" fill="#c9a24a"/><text x="675" y="252" font-size="9" text-anchor="middle" fill="#c9a24a" font-family="Georgia,serif">E. SCROOGE</text></g>'+
+ '<g id="ss-ghost"></g>'+
+ '<rect width="800" height="420" fill="url(#ss-vig)" pointer-events="none"/>'+
+ '</svg>'}
+$('ss-scene').innerHTML=scene();
+function setHour(h,m){$('ss-hh').style.transform='rotate('+((h%12)*30+(m||0)/2)+'deg)';$('ss-mh').style.transform='rotate('+((m||0)*6)+'deg)'}
+var SAFE0=null;function resetSafe(){var g=$('ss-safeimg');if(SAFE0===null)SAFE0=g.innerHTML;g.innerHTML=SAFE0}
+var GHOST_SVG={
+ marley:'<g class="float"><ellipse cx="400" cy="200" rx="110" ry="140" fill="url(#ss-gh)" opacity=".25"/><path d="M360 330 q-10 -120 10 -170 q30 -40 60 0 q20 50 10 170 q-10 -14 -20 0 q-10 -14 -20 0 q-10 -14 -20 0 q-10 -14 -20 0z" fill="#b9d6e8" opacity=".85"/>'+
+  '<circle cx="400" cy="138" r="32" fill="#cfe4f0"/><path d="M370 138 q30 40 60 0" fill="none" stroke="#e8f2f8" stroke-width="7"/><path d="M372 120 q28 -30 56 0" fill="none" stroke="#e8f2f8" stroke-width="5"/><circle cx="389" cy="136" r="4" fill="#243642"/><circle cx="411" cy="136" r="4" fill="#243642"/>'+
+  '<g fill="none" stroke="#7f8a93" stroke-width="5">'+[0,1,2,3,4,5,6,7].map(function(i){return '<ellipse cx="'+(352+i*14)+'" cy="'+(230+Math.sin(i)*10)+'" rx="9" ry="6"/>'}).join('')+'</g>'+
+  '<rect x="440" y="250" width="26" height="20" fill="#7f8a93"/><rect x="336" y="262" width="22" height="18" fill="#7f8a93"/></g>',
+ past:'<g class="float"><circle cx="400" cy="190" r="140" fill="url(#ss-gh)" opacity=".45"/><path d="M370 320 q-6 -110 10 -150 q20 -26 40 0 q16 40 10 150z" fill="#fffdf2"/><circle cx="400" cy="150" r="26" fill="#fff8e1"/>'+
+  '<path d="M400 124 q-14 -22 0 -46 q14 24 0 46z" fill="#ffe27a"/><circle cx="400" cy="100" r="30" fill="#ffe27a" opacity=".3"/><circle cx="391" cy="150" r="3" fill="#8a7a55"/><circle cx="409" cy="150" r="3" fill="#8a7a55"/><path d="M380 200 l-40 30 M420 200 l40 30" stroke="#fffdf2" stroke-width="10" stroke-linecap="round"/><circle cx="345" cy="232" r="6" fill="#7fbf6a"/></g>',
+ present:'<g class="float"><ellipse cx="400" cy="200" rx="150" ry="150" fill="#ffcc66" opacity=".12"/><path d="M320 335 q-10 -130 40 -175 h80 q50 45 40 175z" fill="#1f6b45"/><path d="M320 335 h160" stroke="#f3ecd2" stroke-width="10"/><circle cx="400" cy="130" r="34" fill="#f2c9a0"/>'+
+  '<path d="M368 128 q32 70 64 0 q0 40 -32 48 q-32 -8 -32 -48z" fill="#8a4b22"/><circle cx="388" cy="124" r="4" fill="#2b1a0e"/><circle cx="412" cy="124" r="4" fill="#2b1a0e"/><path d="M366 104 q34 -26 68 0" fill="none" stroke="#2f7d3a" stroke-width="10"/><circle cx="378" cy="96" r="5" fill="#b3263a"/><circle cx="400" cy="90" r="5" fill="#b3263a"/><circle cx="422" cy="96" r="5" fill="#b3263a"/>'+
+  '<path d="M470 210 l30 -50" stroke="#c9a24a" stroke-width="8" stroke-linecap="round"/>'+flame(502,160,1.6)+'</g>',
+ future:'<g class="float"><ellipse cx="400" cy="210" rx="140" ry="160" fill="#000" opacity=".35"/><path d="M340 340 q0 -170 60 -230 q60 60 60 230 q-15 -10 -30 0 q-15 -10 -30 0 q-15 -10 -30 0 q-15 -10 -30 0z" fill="#0a0a0c"/>'+
+  '<path d="M372 150 q28 -40 56 0 v30 q-28 14 -56 0z" fill="#000"/><path d="M450 200 q50 10 80 50" stroke="#0a0a0c" stroke-width="16" fill="none" stroke-linecap="round"/><path d="M528 248 l16 14" stroke="#d9d4c7" stroke-width="4" stroke-linecap="round"/></g>'
+};
+function showGhost(id){var g=$('ss-ghost');g.classList.remove('in');g.innerHTML=id?GHOST_SVG[id]:'';if(id){void g.getBoundingClientRect();setTimeout(function(){g.classList.add('in')},60)}}
+function hideGhost(){$('ss-ghost').classList.remove('in')}
+// ---------- pigpen ----------
+function pigSVG(L,sz){sz=sz||44;var i=L.charCodeAt(0)-65,lines='',dot=false,s=sz,p=6,q=s-6,m=s/2;
+ if(i<18){var dIdx=i>=9;dot=dIdx;var k=i%9,r=Math.floor(k/3),c=k%3;
+  if(c>0)lines+='M'+p+' '+p+' V'+q+' ';if(c<2)lines+='M'+q+' '+p+' V'+q+' ';if(r>0)lines+='M'+p+' '+p+' H'+q+' ';if(r<2)lines+='M'+p+' '+q+' H'+q+' '}
+ else{var j=i-18;dot=j>=4;j=j%4;lines=['M'+p+' '+p+' L'+m+' '+(q-4)+' L'+q+' '+p,'M'+p+' '+p+' L'+(q-4)+' '+m+' L'+p+' '+q,'M'+q+' '+p+' L'+(p+4)+' '+m+' L'+q+' '+q,'M'+p+' '+q+' L'+m+' '+(p+4)+' L'+q+' '+q][j]}
+ return '<svg viewBox="0 0 '+s+' '+s+'" aria-hidden="true"><path d="'+lines+'" fill="none" stroke="#1d1a16" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>'+(dot?'<circle cx="'+m+'" cy="'+m+'" r="3.5" fill="#1d1a16"/>':'')+'</svg>'}
+// ---------- game ----------
+var DIFF={easy:{name:'Apprentice',sub:'Ages 9+ · gentle',target:6},normal:{name:'Clerk',sub:'Ages 12+ · the classic',target:10},hard:{name:'Scrooge',sub:'Teens & adults · candle burns out in 20 minutes',target:15}};
+var G=null,tick=null;
+function gen(seed,diff){var r=rng(seed),g={diff:diff,hints:0,wrong:0,simonMiss:0,ch:0,got:[]};
+ g.caesar={word:pick(r,['HUMBUG','GRUEL','LEDGER','CHAINS','SHILLING','KNOCKER','MISER','COUNTING','NIGHTCAP','CASHBOX']),shift:diff==='easy'?ri(r,1,2):diff==='normal'?ri(r,2,4):ri(r,4,8)};
+ g.caesar.enc=g.caesar.word.split('').map(function(c){return String.fromCharCode((c.charCodeAt(0)-65+g.caesar.shift)%26+65)}).join('');
+ g.pig={word:pick(r,diff==='hard'?['FEZZIWIG','BOARDING','LANTERNS','SCHOOLBOY','WAREHOUSE']:diff==='easy'?['BELLE','DANCE','FIDDLE','SLEIGH']:['SCHOOL','FIDDLE','MEMORY','SLEIGH','FEZZIWIG'])};
+ var f={goose:ri(r,1,3),pudding:ri(r,2,4),candle:ri(r,2,5),orange:ri(r,2,6)};g.feast=f;
+ var Q=diff==='easy'?[['How many puddings and oranges are on the table altogether?',f.pudding+f.orange],['How many candles and geese are there altogether?',f.candle+f.goose]]
+  :diff==='normal'?[['Multiply the candles by the puddings, then add the geese.',f.candle*f.pudding+f.goose],['Multiply the oranges by the geese, then add the candles.',f.orange*f.goose+f.candle]]
+  :[['Add the oranges and candles, multiply by the puddings, then take away the geese.',(f.orange+f.candle)*f.pudding-f.goose],['Multiply the geese by the puddings by the candles, then add the oranges.',f.goose*f.pudding*f.candle+f.orange]];
+ g.q=pick(r,Q);
+ var n=diff==='easy'?4:diff==='normal'?5:7;g.seq=[];for(var i=0;i<n;i++)g.seq.push(ri(r,0,3));
+ var ds=[1,2,3,4,5,6,7,8,9];g.d=[];while(g.d.length<4){var k=ri(r,0,ds.length-1);g.d.push(ds.splice(k,1)[0])}
+ g.code=g.d.join('');return g}
+var CH=[
+ {id:'marley',who:'Jacob Marley',hour:12,say:function(){return 'Ebenezer! I wear the chain I forged in life. Every letter on it has slipped '+G.caesar.shift+' place'+(G.caesar.shift>1?'s':'')+' along the alphabet. Undo my chain and I will give you the first number.'}},
+ {id:'past',who:'The Ghost of Christmas Past',hour:1,say:function(){return 'Remember your old school desk, Ebenezer? You scratched secret marks into it as a lonely boy. Read them again.'}},
+ {id:'present',who:'The Ghost of Christmas Present',hour:2,say:function(){return 'Come in and know me better, man! Look at the Cratchits’ little feast. Count it well: they have so little.'}},
+ {id:'future',who:'The Ghost of Christmas Yet to Come',hour:3,say:function(){return '…The silent spirit says nothing. It raises one bony finger towards the church bells and rings them in turn. Remember the order.'}}];
+var HINTS={
+ marley:function(){var c=G.caesar;return ['Use the letter strip: press ◀ until the bottom row has moved '+c.shift+' place'+(c.shift>1?'s':'')+'. Then read each chain letter on the top row and the real letter beneath it.','The first letter, '+c.enc[0]+', is really '+c.word[0]+'.','The word is '+c.word+'.']},
+ past:function(){return ['Find each shape in the key. A dot means the letter comes from the second grid or the second X.','The first letter is '+G.pig.word[0]+'.','The word is '+G.pig.word+'.']},
+ present:function(){var f=G.feast;return ['Count each kind of food carefully, using the key under the table.','There are '+f.goose+' geese, '+f.pudding+' puddings, '+f.candle+' candles and '+f.orange+' oranges.','The answer is '+G.q[1]+'.']},
+ future:function(){var c=['red','green','blue','gold'];return ['Press “Ring them again” to watch the bells once more.','The first bell is the '+c[G.seq[0]]+' one.','The order is: '+G.seq.map(function(i){return c[i]}).join(', ')+'.']},
+ safe:function(){return ['The ghosts came in this order: Jacob Marley, then Christmas Past, then Christmas Present, then Christmas Yet to Come.','The code starts with '+G.d[0]+'.','The code is '+G.code+'.']}};
+var hintStep={};
+function elapsed(){return G?(G.end||Date.now())-G.t0+G.pen*60000:0}
+function fmt(ms){ms=Math.max(0,ms);var s=Math.floor(ms/1000);return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
+var LIMIT=20*60000;
+function clock(){if(!G)return;var e=elapsed();
+ if(G.diff==='hard'){var left=LIMIT-e;$('ss-clock').textContent=fmt(left)+' of candle';var fr=Math.max(0,left/LIMIT);var h=8+42*fr;$('ss-wax').setAttribute('y',300-h);$('ss-wax').setAttribute('height',h);$('ss-cflame').setAttribute('transform','translate(0,'+(50-h)+')');
+   if(left<=0&&!G.out){G.out=1;$('ss-cflame').style.display='none';say('','The candle gutters out. In Scrooge mode that means the spirits have won… but you may keep going to finish the story.')}}
+ else $('ss-clock').textContent=fmt(e)}
+var typer=null;
+function say(who,txt,cb){$('ss-who').textContent=who;var el=$('ss-txt');clearInterval(typer);var i=0;
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches){el.textContent=txt;cb&&cb();return}
+ el.textContent='';typer=setInterval(function(){i+=2;el.textContent=txt.slice(0,i);if(i>=txt.length){clearInterval(typer);cb&&cb()}},28);
+ el.parentNode.onclick=function(){if(i<txt.length){i=txt.length;el.textContent=txt;clearInterval(typer);cb&&cb()}}}
+function ledger(){var names=[['Christmas Past',1],['Christmas Present',2],['Christmas Yet to Come',3],['Jacob Marley',0]];
+ $('ss-ledger').innerHTML=names.map(function(n){var got=G.got.indexOf(n[1])>-1;return '<div class="slot'+(got?' got':'')+'">'+n[0]+(G.diff!=='hard'?' <span style="opacity:.6">('+[12,1,2,3][n[1]]+' o’clock)</span>':'')+'<b>'+(got?G.d[n[1]]:'?')+'</b></div>'}).join('')}
+function puz(h){$('ss-puz').innerHTML='<div class="ss-puz">'+h+'<p class="msg" id="ss-msg"></p></div>'}
+function msg(t,ok){var m=$('ss-msg');if(m){m.textContent=t;m.className='msg '+(ok?'good':'bad')}}
+function wrong(){G.wrong++;nope();var p=document.querySelector('.ss-puz');if(p){p.classList.remove('ss-shake');void p.offsetWidth;p.classList.add('ss-shake')}msg(pick(Math.random,['Bah! Humbug! Not quite.','The spirit shakes its head.','Not that, Ebenezer. Try again.','A cold wind blows. Try again.']))}
+function answerBox(id,ph,num,check){return '<div class="ss-row"><input class="ss-in" id="'+id+'" placeholder="'+ph+'" autocomplete="off" '+(num?'inputmode="numeric"':'autocapitalize="characters" spellcheck="false"')+' aria-label="Your answer"><button class="ss-btn" id="'+id+'-go">Answer</button></div>'}
+function wireAnswer(id,fn){var b=$(id+'-go'),i=$(id);var go=function(){var v=i.value.trim().toUpperCase().replace(/\s+/g,'');if(!v)return;if(fn(v))solved();else wrong()};b.onclick=go;i.onkeydown=function(e){if(e.key==='Enter')go()};setTimeout(function(){try{i.focus({preventScroll:true})}catch(e){}},50)}
+function chapter(n){G.ch=n;hintStep={};$('ss-puz').innerHTML='';var c=CH[n];setHour(c.hour,0);bong(Math.min(3,c.hour===12?3:c.hour));showGhost(c.id);
+ setTimeout(function(){say(c.who,c.say(),function(){setTimeout(function(){PUZ[c.id]()},250)})},900)}
+var off=0;
+var PUZ={
+ marley:function(){var c=G.caesar;off=0;
+  var A='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  puz('<h3>⛓️ Marley’s chain</h3><div class="ss-links">'+c.enc.split('').map(function(l){return '<div class="ss-link">'+l+'</div>'}).join('')+'</div>'+
+   '<p style="margin:6px 0 0">Letter strip: slide the bottom row to undo the chain. <button class="ss-btn small" id="ss-l">◀</button> <button class="ss-btn small" id="ss-r">▶</button> <span id="ss-off">0</span> places</p>'+
+   '<div class="ss-wheel"><div class="ss-strip top">'+A.split('').map(function(l){return '<span>'+l+'</span>'}).join('')+'</div><div class="ss-strip bot" id="ss-bot">'+A.split('').map(function(l){return '<span>'+l+'</span>'}).join('')+'</div></div>'+
+   '<p style="margin:6px 0 0;font-size:.9rem">Top row: a letter on the chain. Bottom row: the real letter.</p>'+answerBox('ss-a','THE WORD'));
+  var draw=function(){$('ss-off').textContent=off;var sp=$('ss-bot').children;for(var i=0;i<26;i++){sp[i].textContent=A[(i-off+26)%26]}};
+  $('ss-l').onclick=function(){off=(off+1)%26;draw();tone(660,.05,'square',.03)};$('ss-r').onclick=function(){off=(off+25)%26;draw();tone(560,.05,'square',.03)};
+  wireAnswer('ss-a',function(v){return v===c.word})},
+ past:function(){var w=G.pig.word,hard=G.diff==='hard';
+  puz('<h3>🪑 The school desk</h3><p style="margin:0">Marks scratched into young Ebenezer’s desk:</p><div class="ss-glyphs">'+w.split('').map(function(l){return pigSVG(l)}).join('')+'</div>'+
+   (hard?'<p><button class="ss-btn small" id="ss-keyb">Reveal the key (counts as a hint)</button></p><div id="ss-key" hidden>':'<div id="ss-key">')+
+   '<p style="margin:6px 0 0;font-weight:700">The key</p><div class="ss-key">'+'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').map(function(l){return '<div>'+pigSVG(l,30)+l+'</div>'}).join('')+'</div></div>'+answerBox('ss-a','THE WORD'));
+  if(hard)$('ss-keyb').onclick=function(){G.hints++;G.pen++;$('ss-key').hidden=false;this.remove();$('ss-hint').textContent='💡 Hint ('+G.hints+')';clock()};
+  wireAnswer('ss-a',function(v){return v===w})},
+ present:function(){var f=G.feast,items=[];
+  var add=function(e,n,l){for(var i=0;i<n;i++)items.push('<span title="'+l+'" style="animation-delay:-'+(Math.random()*2.6).toFixed(2)+'s">'+e+'</span>')};
+  add('🍗',f.goose,'goose');add('🍮',f.pudding,'pudding');add('🕯️',f.candle,'candle');add('🍊',f.orange,'orange');
+  var r=rng(hs(G.code+'x'));for(var i=items.length-1;i>0;i--){var j=Math.floor(r()*(i+1)),t=items[i];items[i]=items[j];items[j]=t}
+  puz('<h3>🍽️ The Cratchits’ table</h3><div class="ss-feast" aria-label="The Cratchits’ Christmas table">'+items.join('')+'</div><p style="margin:10px 0 0;font-size:.9rem">🍗 goose · 🍮 pudding · 🕯️ candle · 🍊 orange</p><p style="font-weight:700;margin:8px 0 0">'+G.q[0]+'</p>'+answerBox('ss-a','?',true));
+  wireAnswer('ss-a',function(v){return +v===G.q[1]})},
+ future:function(){var cols=[['#d63b3b','🔔'],['#3fae5a','🔔'],['#3a7bd5','🔔'],['#e0b23c','🔔']],pos=0,busy=true;
+  puz('<h3>🔔 The church bells</h3><p style="margin:0">Watch the bells, then ring them in the same order ('+G.seq.length+' rings).</p><div class="ss-bells">'+cols.map(function(c,i){return '<button class="ss-bell" data-b="'+i+'" style="background:'+c[0]+';color:'+c[0]+'" aria-label="'+['Red','Green','Blue','Gold'][i]+' bell" disabled>'+c[1]+'</button>'}).join('')+'</div><div class="ss-row"><button class="ss-btn ghost small" id="ss-again" style="color:#1d1a16;border-color:#c9b48a">Ring them again</button><span id="ss-prog" style="font-weight:700"></span></div>');
+  var bells=[].slice.call(document.querySelectorAll('.ss-bell'));
+  var light=function(i,d){bells[i].classList.add('lit');tone(NOTES[i],.5,'triangle',.25);setTimeout(function(){bells[i].classList.remove('lit')},d||380)};
+  var play=function(){busy=true;pos=0;$('ss-prog').textContent='Watch…';bells.forEach(function(b){b.disabled=true});G.seq.forEach(function(b,k){setTimeout(function(){light(b)},600+k*620)});
+   setTimeout(function(){busy=false;bells.forEach(function(b){b.disabled=false});$('ss-prog').textContent='Your turn: 0 / '+G.seq.length},600+G.seq.length*620)};
+  bells.forEach(function(b){b.onclick=function(){if(busy)return;var i=+b.getAttribute('data-b');light(i,220);
+   if(i===G.seq[pos]){pos++;$('ss-prog').textContent='Your turn: '+pos+' / '+G.seq.length;if(pos===G.seq.length){busy=true;setTimeout(solved,400)}}
+   else{G.simonMiss++;wrong();setTimeout(play,900)}}});
+  $('ss-again').onclick=function(){if(!busy)play()};setTimeout(play,300)}};
+function solved(){var n=G.ch;G.got.push(n);yay();msg('✨ The spirit is satisfied.',true);
+ var c=CH[n];say(c.who,(n===3?'The spirit points at a gravestone. Chalked on it: ':'“Remember this number, Ebenezer: ')+G.d[n]+(n===3?'.':'.”'));ledger();
+ setTimeout(function(){hideGhost();if(n<3)setTimeout(function(){chapter(n+1)},1300);else setTimeout(safe,1300)},2300)}
+var dig=[0,0,0,0];
+function safe(){G.ch=4;hintStep={};setHour(3,30);showGhost(null);
+ say('Ebenezer Scrooge','My safe! Four numbers, in the order the spirits came to me… Then I shall give it all to the Cratchits!');
+ dig=[0,0,0,0];
+ puz('<h3>🔐 Scrooge’s safe</h3><p style="margin:0">Use the ghosts’ numbers'+(G.diff==='easy'?' in the order they visited: Marley first, then Past, Present and Yet to Come.':' in the order they visited.')+'</p><div class="ss-safe" id="ss-dials">'+[0,1,2,3].map(function(i){return '<div class="ss-tum"><button data-u="'+i+'" aria-label="Wheel '+(i+1)+' up">▲</button><div class="win"><div class="roll" id="ss-roll'+i+'">'+[0,1,2,3,4,5,6,7,8,9].map(function(d){return '<div>'+d+'</div>'}).join('')+'</div></div><button data-d="'+i+'" aria-label="Wheel '+(i+1)+' down">▼</button></div>'}).join('')+'</div><div class="ss-row" style="justify-content:center"><button class="ss-btn" id="ss-turn">Turn the handle</button></div>');
+ var upd=function(i){$('ss-roll'+i).style.transform='translateY('+(-56*dig[i])+'px)';tone(900,.04,'square',.03)};
+ document.querySelectorAll('[data-u]').forEach(function(b){b.onclick=function(){var i=+b.getAttribute('data-u');dig[i]=(dig[i]+1)%10;upd(i)}});
+ document.querySelectorAll('[data-d]').forEach(function(b){b.onclick=function(){var i=+b.getAttribute('data-d');dig[i]=(dig[i]+9)%10;upd(i)}});
+ $('ss-turn').onclick=function(){if(dig.join('')===G.code)win();else{wrong();var d=$('ss-dials');d.classList.remove('ss-shake');void d.offsetWidth;d.classList.add('ss-shake')}}}
+function hint(){if(!G||G.end||!$('ss-msg'))return;var key=G.ch===4?'safe':CH[G.ch].id,L=HINTS[key](),n=hintStep[key]||0;if(n>=L.length)n=L.length-1;hintStep[key]=n+1;G.hints++;if(G.diff==='hard')G.pen++;
+ $('ss-hint').textContent='💡 Hint ('+G.hints+')';clock();var m=$('ss-msg');if(m){m.className='msg';m.style.color='#5a1f12';m.textContent='💡 '+L[n]+(G.diff==='hard'?' (the candle burns a minute faster)':'')}}
+$('ss-hint').onclick=hint;
+var BADGES=[['first','🗝️','Bah, Humbug!','Open your first safe'],['nohint','👻','No Ghostly Help','Escape without a hint'],['fast','⚡','Quick as Fezziwig','Open a safe in under 5 minutes'],['memory','🔔','Perfect Memory','Ring the bells with no mistakes'],['hard','🕯️','Iron Nerve','Beat Scrooge difficulty before the candle dies'],['all3','🎩','God Bless Us, Every One','Escape on all three difficulties'],['nights','🌙','Three Nights Running','Open the nightly safe on 3 different days']];
+function stars(){var t=DIFF[G.diff].target*60000;return G.hints===0&&elapsed()<t?3:G.hints<=2?2:1}
+function coins(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;for(var i=0;i<34;i++){var c=document.createElement('span');c.className='ss-coin';c.textContent=pick(Math.random,['🪙','🪙','💷','❄️','✨']);c.style.left=(Math.random()*96)+'%';c.style.animationDuration=(2.2+Math.random()*2.2)+'s';c.style.animationDelay=(Math.random()*.9)+'s';R.appendChild(c);setTimeout(function(x){return function(){x.remove()}}(c),5200)}}
+function openSafe(){var g=$('ss-safeimg');g.innerHTML='<rect x="600" y="228" width="150" height="112" rx="8" fill="#3a3f44" stroke="#22262a" stroke-width="4"/><rect x="612" y="240" width="126" height="88" rx="4" fill="#120f0c"/><rect x="612" y="240" width="126" height="88" fill="#ffcc4d" opacity=".18"><animate attributeName="opacity" values=".1;.35;.1" dur="1.6s" repeatCount="indefinite"/></rect>'+
+ '<text x="675" y="300" font-size="34" text-anchor="middle">💰🪙💷</text><text x="675" y="318" font-size="18" text-anchor="middle">🪙🪙🪙🪙</text>'+
+ '<g class="ss-door"><path d="M600 228 L548 214 L548 354 L600 340 Z" fill="#454b51" stroke="#22262a" stroke-width="4"/><ellipse cx="572" cy="284" rx="9" ry="18" fill="#c9a24a"/></g>'}
+function win(){G.end=Date.now();clearInterval(tick);clock();yay();setTimeout(yay,450);bong(1);
+ openSafe();
+ coins();var e=elapsed(),st=stars(),t=fmt(e),dk=G.diff,newB=[];
+ ST.wins[dk]=(ST.wins[dk]||0)+1;var pb=!ST.best[dk]||e<ST.best[dk];if(pb)ST.best[dk]=e;
+ if(G.daily){var td=today();if(!ST.days[td]||e<ST.days[td].t)ST.days[td]={t:e,s:st,d:dk,h:G.hints}}
+ var earn=function(id){if(ST.badges.indexOf(id)<0){ST.badges.push(id);newB.push(id)}};
+ earn('first');if(G.hints===0)earn('nohint');if(e<5*60000)earn('fast');if(G.simonMiss===0)earn('memory');if(dk==='hard'&&!G.out)earn('hard');
+ if(ST.wins.easy&&ST.wins.normal&&ST.wins.hard)earn('all3');if(Object.keys(ST.days).length>=3)earn('nights');sv('ss-stats',ST);
+ try{localStorage.setItem('cer-last',JSON.stringify({game:'Scrooge’s Safe',time:t}))}catch(x){}
+ var share='🔐 Scrooge’s Safe'+(G.daily?' · '+prettyDay():'')+' · '+DIFF[dk].name+'\n'+'⭐'.repeat(st)+'☆'.repeat(3-st)+' in '+t+(G.hints?', '+G.hints+' hint'+(G.hints>1?'s':''):', no hints')+'\n'+URLP;
+ setTimeout(function(){$('ss-play').hidden=true;$('ss-timer').hidden=true;$('ss-hint').hidden=true;var E=$('ss-end');E.hidden=false;
+  E.innerHTML='<div class="ss-win"><h2 style="margin:6px 0">The safe swings open!</h2><p style="font-family:var(--serif,Georgia,serif);font-size:1.15rem;margin:0">Scrooge sends the biggest turkey in the shop to the Cratchits. <em>“God bless us, every one!”</em></p>'+
+  '<div class="ss-stars" aria-label="'+st+' out of 3 stars">'+[0,1,2].map(function(i){return '<span>'+(i<st?'⭐':'☆')+'</span>'}).join('')+'</div>'+
+  '<p><span class="ss-chip">⏱ '+t+'</span> <span class="ss-chip">💡 '+G.hints+' hint'+(G.hints===1?'':'s')+'</span> <span class="ss-chip">'+DIFF[dk].name+'</span>'+(pb?' <span class="ss-chip" style="border-color:#c9a24a">🏆 New best!</span>':'')+'</p>'+
+  (st<3?'<p style="color:#cdbfa6;font-size:.9rem;margin:4px 0">For 3 stars: no hints and under '+DIFF[dk].target+' minutes.</p>':'')+
+  (newB.length?'<h3 style="margin:14px 0 4px">New badge'+(newB.length>1?'s':'')+'!</h3><div class="ss-badges" style="justify-content:center">'+newB.map(function(id){var b=BADGES.filter(function(x){return x[0]===id})[0];return '<div class="ss-badge new"><i>'+b[1]+'</i><span><strong>'+b[2]+'</strong><br>'+b[3]+'</span></div>'}).join('')+'</div>':'')+
+  '<div class="ss-row" style="justify-content:center;margin-top:14px"><button class="ss-btn" id="ss-share">📣 Share your result</button><a class="ss-btn ghost" href="../../tools/certificate-maker/" style="text-decoration:none">🎓 Make a certificate</a></div>'+
+  '<div class="ss-row" style="justify-content:center"><button class="ss-btn ghost" id="ss-more">🎲 Play a new random safe</button><button class="ss-btn ghost" id="ss-home">Choose difficulty</button></div>'+
+  (G.daily?'<p style="color:#cdbfa6;margin-top:12px">🌙 A new nightly safe unlocks at midnight. Come back tomorrow and see if you can beat your friends.</p>':'')+'</div>';
+  $('ss-share').onclick=function(){var b=this;if(navigator.share){navigator.share({text:share}).catch(function(){})}else if(navigator.clipboard){navigator.clipboard.writeText(share).then(function(){b.textContent='✅ Copied! Paste it to your friends'})}else{prompt('Copy your result:',share)}};
+  $('ss-more').onclick=function(){begin(G.diff,false)};$('ss-home').onclick=home;
+  E.scrollIntoView({behavior:'smooth',block:'nearest'})},1600)}
+function begin(diff,daily){var seed=daily?hs('ss|'+today()+'|'+diff):hs(String(Date.now())+Math.random());
+ G=gen(seed,diff);G.daily=daily;G.t0=Date.now();G.pen=0;ST.plays=(ST.plays||0)+1;sv('ss-stats',ST);
+ $('ss-start').hidden=true;$('ss-end').hidden=true;$('ss-play').hidden=false;$('ss-timer').hidden=false;$('ss-hint').hidden=false;$('ss-hint').textContent='💡 Hint';
+ resetSafe();$('ss-cflame').style.display='';$('ss-wax').setAttribute('y',250);$('ss-wax').setAttribute('height',50);$('ss-cflame').removeAttribute('transform');
+ ledger();clearInterval(tick);tick=setInterval(clock,500);clock();setHour(11,45);
+ say('Ebenezer Scrooge','Bah! Humbug! Christmas Eve, and my safe locked up tight. I’ll not be disturbed… What was that? Chains? On the stairs?',function(){setTimeout(function(){chapter(0)},500)});
+ R.scrollIntoView({behavior:'smooth',block:'start'})}
+function untilMidnight(){var n=new Date(),m=new Date(n);m.setHours(24,0,0,0);var s=Math.floor((m-n)/1000);return Math.floor(s/3600)+'h '+Math.floor(s%3600/60)+'m'}
+var tabDaily=true;
+function home(){G=null;clearInterval(tick);showGhost(null);setHour(11,45);$('ss-play').hidden=true;$('ss-end').hidden=true;$('ss-timer').hidden=true;$('ss-hint').hidden=true;
+ resetSafe();
+ var td=ST.days[today()],best=function(d){return ST.best[d]?'<small>Your best: '+fmt(ST.best[d])+'</small>':''};
+ var S=$('ss-start');S.hidden=false;
+ S.innerHTML='<h2 style="margin:6px 0 4px">Christmas Eve, 1843. Can you open Scrooge’s safe before morning?</h2>'+
+ '<p style="margin:0;color:#e6d8bf">Four ghosts visit at midnight. Each sets you a puzzle and gives you one number for the safe. Every safe is different, so you can play again and again.</p>'+
+ '<div class="ss-tabs" role="group" aria-label="Which safe"><button id="ss-td" aria-pressed="'+tabDaily+'">🌙 Tonight’s safe</button><button id="ss-tr" aria-pressed="'+(!tabDaily)+'">🎲 Random safe</button></div>'+
+ '<p style="margin:2px 0 0;font-size:.9rem;color:#cdbfa6">'+(tabDaily?'Everyone gets the same nightly safe today, so you can compare times with friends. A new one unlocks in '+untilMidnight()+'.':'A brand-new safe with different puzzles every time you play.')+'</p>'+
+ (tabDaily&&td?'<p class="ss-chip" style="margin-top:8px">✅ You opened tonight’s safe in '+fmt(td.t)+' '+'⭐'.repeat(td.s)+'. Play again to beat it.</p>':'')+
+ '<div class="ss-modes">'+['easy','normal','hard'].map(function(d){return '<button data-m="'+d+'"><strong>'+{easy:'🧒',normal:'🎩',hard:'🕯️'}[d]+' '+DIFF[d].name+'</strong><small>'+DIFF[d].sub+'</small>'+best(d)+'</button>'}).join('')+'</div>'+
+ '<h3 style="margin:14px 0 2px;font-size:1rem">Your badges ('+ST.badges.length+'/'+BADGES.length+')</h3><div class="ss-badges">'+BADGES.map(function(b){return '<div class="ss-badge'+(ST.badges.indexOf(b[0])<0?' locked':'')+'"><i>'+b[1]+'</i><span><strong>'+b[2]+'</strong><br>'+b[3]+'</span></div>'}).join('')+'</div>';
+ $('ss-td').onclick=function(){tabDaily=true;home()};$('ss-tr').onclick=function(){tabDaily=false;home()};
+ S.querySelectorAll('[data-m]').forEach(function(b){b.onclick=function(){begin(b.getAttribute('data-m'),tabDaily)}})}
+home();
+var wb=document.getElementById('ss-walk-btn');if(wb)wb.onclick=function(){document.getElementById('ss-walk').hidden=false;this.hidden=true};
+window.__ss={get G(){return G}};
+})();
+</script>
+</main>
+<footer class="site-footer"><div class="wrap">
+<div class="foot-grid">
+<div><h4>Christmas Escape Room</h4><p>Free Christmas escape room games for families, classrooms, care homes and office parties. Made in the UK.</p></div>
+<div><h4>Play</h4><ul><li><a href="../../play-online/">Play online free</a></li><li><a href="../../play-online/the-missing-sleigh-key/">The Missing Sleigh Key</a></li><li><a href="../../play-online/reindeer-team-race/">Team game for Microsoft Teams</a></li><li><a href="../../play-online/christmas-team-building-games/">Team-building games for work</a></li><li><a href="../../play-online/office-party-escape/">Office party escape room</a></li><li><a href="../../printable/">Printable games</a></li><li><a href="../../printable/scrooges-safe/">For adults</a> · <a href="../../printable/elf-academy-final-exam/">Teens</a></li><li><a href="../../printable/rudolphs-lost-bells/">Toddlers</a> · <a href="../../printable/christmas-memory-lane/">Care homes</a></li><li><a href="../../printable/advent-calendar/">Advent</a> · <a href="../../printable/christmas-eve/">Christmas Eve</a></li><li><a href="../../printable/boxing-day/">Boxing Day</a> · <a href="../../printable/new-years-eve/">New Year’s Eve</a></li><li><a href="../../printable/ks2-classroom/">KS2 classroom</a> · <a href="../../play-online/ten-minute-christmas-escape-room/">10-minute game</a></li></ul></div>
+<div><h4>Tools</h4><ul><li><a href="../../tools/escape-room-builder/">Escape room builder</a></li><li><a href="../../tools/christmas-cipher-maker/">Christmas cipher maker</a></li><li><a href="../../tools/escape-room-timer/">Escape room timer</a></li><li><a href="../../tools/certificate-maker/">Certificate maker</a></li></ul></div>
+<div><h4>Guides</h4><ul><li><a href="../../how-to/make-a-christmas-escape-room/">How to make a Christmas escape room</a></li><li><a href="../../how-to/christmas-riddles-with-answers/">30 Christmas riddles with answers</a></li><li><a href="../../about/">About Paul</a></li><li><a href="../../privacy/">Privacy and cookies</a></li><li>hello@christmasescaperoom.co.uk</li></ul></div>
+</div>
+<p class="copyright">© <span id="year">2026</span> Christmas Escape Room · christmasescaperoom.co.uk · Free to use at home, school and work. As an Amazon Associate I earn from qualifying purchases.</p>
+</div></footer>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

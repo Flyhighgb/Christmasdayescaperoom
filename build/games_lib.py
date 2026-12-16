@@ -60,7 +60,7 @@ def gumroad_button(slug, label="Print-ready PDF – £3"):
 
 
 def printable_game(*, slug, name, h1, title, description, answer, spec, story, cards, finale, faq, ages_min,
-                   players, minutes, extra_sections="", easier="", harder="", related=(), audience=""):
+                   players, minutes, extra_sections="", easier="", harder="", related=(), audience="", callout=""):
     """cards: list of dict(title, intro, html, hide, answer, explain)."""
     path = f"printable/{slug}/"
     cards_html = "".join(
@@ -82,6 +82,7 @@ def printable_game(*, slug, name, h1, title, description, answer, spec, story, c
 {spec_table(spec)}
 <div class="btn-row no-print"><button class="btn" data-print>Print the clue cards</button>{gb}<a class="btn ghost" href="#answer-key">Answer key</a></div>
 <p id="print-note" class="callout no-print" hidden>If nothing happened, press <strong>Ctrl + P</strong> (Windows) or <strong>⌘ + P</strong> (Mac). Each card prints on its own page; host notes don’t print.</p>
+{callout}
 <div class="no-print" id="guide">
 <h2>The story</h2>
 <p>{story}</p>
@@ -159,7 +160,7 @@ document.getElementById('reveal').onclick=function(){document.getElementById('an
 
 
 def online_game(*, slug, name, h1, title, description, answer, spec, intro_title, intro, puzzles, win_html, faq,
-                ages_min, players, minutes, how_to_play, extra_sections="", related=(), audience=""):
+                ages_min, players, minutes, how_to_play, extra_sections="", related=(), audience="", callout=""):
     path = f"play-online/{slug}/"
     data = [{"t": p["title"], "s": p["story"], "h": p["html"], "hint": p["hint"], "a": [b64(a) for a in p["answers"]],
              "n": p.get("numeric", False), "f": p.get("found", "")} for p in puzzles]

@@ -1,5 +1,5 @@
 from games_lib import printable_game, online_game, pig_word, pig_key, ALPHA
-from layout import page, faq_html, faq_schema, spec_table, DOMAIN, byline, PERSON_ID
+from layout import page, faq_html, faq_schema, spec_table, DOMAIN, byline, PERSON_ID, kit_box
 
 
 def shift(w, n):
@@ -172,6 +172,7 @@ def build():
     # ======================================================= PRINTABLE: ADULTS
     printable_game(
         slug="scrooges-safe", name="Scrooge’s Safe",
+        callout='<p class="callout no-print">🎮 <strong>New: play it online.</strong> <a href="../../play-online/scrooges-safe-online/">Scrooge’s Safe Online</a> is an animated version with four ghosts, a new safe every game and a nightly challenge. No printing needed.</p>',
         h1="Scrooge’s Safe: free printable Christmas escape room for adults",
         title="Christmas Escape Room for Adults – Free Printable",
         description="A properly tricky free printable Christmas escape room for adults and teens 14+. Pigpen cipher, mirror writing, Caesar shift and a Dickens logic lock. 45–60 minutes.",
@@ -355,6 +356,7 @@ def build_advent():
 {spec_table([("Ages", "5–9"), ("Players", "1–4"), ("Time", "About 2 minutes a day, 1–24 December"), ("Set-up", "Print one page"), ("Puzzles", "24: number codes, alphabet order and missing letters"), ("You need", "Printer, pencil; scissors optional")])}
 <div class="btn-row no-print"><button class="btn" data-print>Print the calendar</button>{gumroad_button(slug)}</div>
 <p id="print-note" class="callout no-print" hidden>If nothing happened, press <strong>Ctrl + P</strong> or <strong>⌘ + P</strong>.</p>
+{kit_box("advent", "Want a boxed escape room advent calendar?", "This calendar is free to print. If you were looking for a shop-bought escape room advent calendar with real puzzles behind each door, these are the ones to look at. It’s not too late: you can catch up on the days you’ve missed in one go, or save it for next year.")}
 <h2 class="no-print">How it works</h2>
 <ol class="steps no-print"><li>Print the calendar and pin it to the fridge.</li><li>Each morning, solve that day’s puzzle and write the letter in the box.</li><li>On 24 December, read all 24 letters in order to reveal the secret message.</li></ol>
 <div class="print-only"><h1>Christmas Escape Room Advent Calendar</h1><p>christmasescaperoom.co.uk</p></div>

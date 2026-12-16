@@ -21,7 +21,8 @@ ITEMS=[("default","Free Christmas escape rooms","Play online or print at home","
 ("escape-room-builder","Christmas Escape Room Builder","Make your own in 2 minutes · Free","🧩🎁"),
 ("reindeer-team-race","Reindeer Rescue: Team Race","Free Christmas team game for Microsoft Teams & Zoom","🦌🏁"),
 ("christmas-team-building-games","Christmas Team-Building Games","Free for work · Teams, Zoom & the office","🎄🤝"),
-("escape-santas-workshop","Escape Santa’s Workshop","Free point-and-click escape room · 3 rooms","🛷🎁")]
+("escape-santas-workshop","Escape Santa’s Workshop","Free point-and-click escape room · 3 rooms","🛷🎁"),
+("scrooges-safe-online","Scrooge’s Safe Online","Animated Christmas Carol escape room · free","🕯️🔐")]
 def html(t,sub,emo,w,h):
     big = h>w
     return f"""<html><body style="margin:0;width:{w}px;height:{h}px;background:radial-gradient(900px 500px at 80% 0%,#1f5a49,transparent 60%),#0c2a22;font-family:Georgia,serif;color:#fff;display:flex;flex-direction:column;justify-content:center;padding:0 70px;box-sizing:border-box;position:relative;overflow:hidden">
