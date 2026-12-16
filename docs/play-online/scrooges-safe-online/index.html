@@ -59,6 +59,7 @@
 .ss-strip span{flex:0 0 26px;text-align:center;padding:4px 0;border:1px solid #e0d2b4;background:#fff}
 .ss-strip.bot span{background:#fdeed0;transition:transform .35s cubic-bezier(.3,1.4,.6,1)}
 .ss-strip.top span{background:#e9eef3}
+.ss-strip span.lab{flex:0 0 46px;font:700 .7rem var(--sans);background:#5a1f12!important;color:#fff;text-transform:uppercase;display:flex;align-items:center;justify-content:center}
 .ss-glyphs{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:10px 0}
 .ss-glyphs svg{width:44px;height:44px;background:#fff;border:1px solid #e0d2b4;border-radius:6px}
 .ss-key{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:6px;margin-top:8px}
@@ -467,7 +468,7 @@ var CH=[
  {id:'present',who:'The Ghost of Christmas Present',hour:2,say:function(){return 'Come in and know me better, man! Look at the Cratchits’ little feast. Count it well: they have so little.'}},
  {id:'future',who:'The Ghost of Christmas Yet to Come',hour:3,say:function(){return '…The silent spirit says nothing. It raises one bony finger towards the church bells and rings them in turn. Remember the order.'}}];
 var HINTS={
- marley:function(){var c=G.caesar;return ['Use the letter strip: press ◀ until the bottom row has moved '+c.shift+' place'+(c.shift>1?'s':'')+'. Then read each chain letter on the top row and the real letter beneath it.','The first letter, '+c.enc[0]+', is really '+c.word[0]+'.','The word is '+c.word+'.']},
+ marley:function(){var c=G.caesar;return ['Press “Slide ▶” until it says “Moved '+c.shift+' place(s) right”. Then the strip shows you what the chain really says.','The first letter, '+c.enc[0]+', is really '+c.word[0]+'.','The word is '+c.word+'.']},
  past:function(){return ['Find each shape in the key. A dot means the letter comes from the second grid or the second X.','The first letter is '+G.pig.word[0]+'.','The word is '+G.pig.word+'.']},
  present:function(){var f=G.feast;return ['Count each kind of food carefully, using the key under the table.','There are '+f.goose+' geese, '+f.pudding+' puddings, '+f.candle+' candles and '+f.orange+' oranges.','The answer is '+G.q[1]+'.']},
  future:function(){var c=['red','green','blue','gold'];return ['Press “Ring them again” to watch the bells once more.','The first bell is the '+c[G.seq[0]]+' one.','The order is: '+G.seq.map(function(i){return c[i]}).join(', ')+'.']},
@@ -499,11 +500,13 @@ var PUZ={
  marley:function(){var c=G.caesar;off=0;
   var A='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
   puz('<h3>⛓️ Marley’s chain</h3><div class="ss-links">'+c.enc.split('').map(function(l){return '<div class="ss-link">'+l+'</div>'}).join('')+'</div>'+
-   '<p style="margin:6px 0 0">Letter strip: slide the bottom row to undo the chain. <button class="ss-btn small" id="ss-l">◀</button> <button class="ss-btn small" id="ss-r">▶</button> <span id="ss-off">0</span> places</p>'+
-   '<div class="ss-wheel"><div class="ss-strip top">'+A.split('').map(function(l){return '<span>'+l+'</span>'}).join('')+'</div><div class="ss-strip bot" id="ss-bot">'+A.split('').map(function(l){return '<span>'+l+'</span>'}).join('')+'</div></div>'+
-   '<p style="margin:6px 0 0;font-size:.9rem">Top row: a letter on the chain. Bottom row: the real letter.</p>'+answerBox('ss-a','THE WORD'));
-  var draw=function(){$('ss-off').textContent=off;var sp=$('ss-bot').children;for(var i=0;i<26;i++){sp[i].textContent=A[(i-off+26)%26]}};
-  $('ss-l').onclick=function(){off=(off+1)%26;draw();tone(660,.05,'square',.03)};$('ss-r').onclick=function(){off=(off+25)%26;draw();tone(560,.05,'square',.03)};
+   '<p style="margin:6px 0 0"><strong>Letter strip:</strong> the two rows start the same. Slide the bottom row <strong>'+c.shift+' place'+(c.shift>1?'s':'')+' to the right</strong> to undo the chain.</p><div class="ss-row" style="margin-top:6px"><button class="ss-btn small" id="ss-l" aria-label="Slide bottom row left">◀ Slide</button><button class="ss-btn small" id="ss-r" aria-label="Slide bottom row right">Slide ▶</button><span>Moved <strong id="ss-off">0</strong> place(s) right</span></div>'+
+   '<div class="ss-wheel"><div class="ss-strip top"><span class="lab">Chain</span>'+A.split('').map(function(l){return '<span>'+l+'</span>'}).join('')+'</div><div class="ss-strip bot" id="ss-bot"><span class="lab">Real</span>'+A.split('').map(function(l){return '<span>'+l+'</span>'}).join('')+'</div></div>'+
+   '<p style="margin:6px 0 0;font-size:.9rem">Find each chain letter in the top row and read the real letter underneath it.</p><p style="margin:4px 0 0" id="ss-prev"></p>'+answerBox('ss-a','THE WORD'));
+  var draw=function(){$('ss-off').textContent=off;var sp=$('ss-bot').children;for(var i=0;i<26;i++){sp[i+1].textContent=A[(i-off+26)%26]}
+   var top=$('ss-bot').previousElementSibling.children;for(var j=0;j<26;j++){var on=c.enc.indexOf(A[j])>-1;top[j+1].style.background=on?'#ffe27a':'';sp[j+1].style.background=on?'#ffe9b3':''}
+   $('ss-prev').innerHTML=off&&G.diff==='easy'?'With this setting the chain reads: <strong style="letter-spacing:.2em">'+c.enc.split('').map(function(l){return A[(l.charCodeAt(0)-65-off+26)%26]}).join('')+'</strong>':''};
+  $('ss-r').onclick=function(){off=(off+1)%26;draw();tone(660,.05,'square',.03)};$('ss-l').onclick=function(){off=(off+25)%26;draw();tone(560,.05,'square',.03)};draw();
   wireAnswer('ss-a',function(v){return v===c.word})},
  past:function(){var w=G.pig.word,hard=G.diff==='hard';
   puz('<h3>🪑 The school desk</h3><p style="margin:0">Marks scratched into young Ebenezer’s desk:</p><div class="ss-glyphs">'+w.split('').map(function(l){return pigSVG(l)}).join('')+'</div>'+
