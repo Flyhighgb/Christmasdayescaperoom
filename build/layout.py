@@ -28,6 +28,15 @@ KITS = {
 }
 
 
+import hashlib as _h, os as _os
+def _asset_v():
+    d=_h.md5()
+    for f in ("style.css","site.js"):
+        try: d.update(open(_os.path.join(_os.path.dirname(__file__),"..","docs","assets",f),"rb").read())
+        except OSError: pass
+    return d.hexdigest()[:8]
+ASSET_V=_asset_v()
+
 def amazon_url(q):
     from urllib.parse import quote_plus
     return f"https://www.amazon.co.uk/s?k={quote_plus(q)}&tag={AMAZON_TAG}"
@@ -109,7 +118,7 @@ def page(path, title, description, body, crumbs=None, schema=None, active=None, 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{r}assets/style.css">
+<link rel="stylesheet" href="{r}assets/style.css?v={ASSET_V}">
 {extra_head}<script type="application/ld+json">
 {ld}
 </script>
@@ -136,7 +145,7 @@ def page(path, title, description, body, crumbs=None, schema=None, active=None, 
 </div>
 <p class="copyright">© <span id="year">2026</span> Christmas Escape Room · christmasescaperoom.co.uk · Free to use at home, school and work. <a class="bmc" href="https://buymeacoffee.com/freesites" target="_blank" rel="noopener">☕ Buy me a coffee</a> to keep it free. As an Amazon Associate I earn from qualifying purchases.</p>
 </div></footer>
-<script src="{r}assets/site.js" defer></script>
+<script src="{r}assets/site.js?v={ASSET_V}" defer></script>
 </body>
 </html>
 """
