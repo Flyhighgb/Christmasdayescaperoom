@@ -81,6 +81,7 @@ def printable_game(*, slug, name, h1, title, description, answer, spec, story, c
 <p class="answer">{answer}</p>
 {spec_table(spec)}
 <div class="btn-row no-print"><button class="btn" data-print>Print the clue cards</button>{gb}<a class="btn ghost" href="#answer-key">Answer key</a></div>
+<p class="no-print" style="font-size:.92rem;margin:6px 0 0">Free to print. If it made your Christmas, you can <a href="https://buymeacoffee.com/freesites" target="_blank" rel="noopener">buy me a coffee ☕</a>.</p>
 <p id="print-note" class="callout no-print" hidden>If nothing happened, press <strong>Ctrl + P</strong> (Windows) or <strong>⌘ + P</strong> (Mac). Each card prints on its own page; host notes don’t print.</p>
 {callout}
 <div class="no-print" id="guide">
@@ -148,7 +149,7 @@ function show(){
 function win(){
   clearInterval(tick); bar(); var t=fmt(Date.now()-start);
   try{localStorage.setItem('cer-last',JSON.stringify({game:NAME,time:t}))}catch(e){}
-  box.innerHTML='<div class="win">'+__WIN__+'<p><span class="timer-chip">Your time: '+t+'</span> <span class="timer-chip">Hints used: '+hints+'</span></p><div class="btn-row" style="justify-content:center"><a class="btn" href="../../tools/certificate-maker/index.html">Make your certificate</a><a class="btn ghost" href="../index.html">More games</a></div></div>';
+  box.innerHTML='<div class="win">'+__WIN__+'<p><span class="timer-chip">Your time: '+t+'</span> <span class="timer-chip">Hints used: '+hints+'</span></p><div class="btn-row" style="justify-content:center"><a class="btn" href="../../tools/certificate-maker/index.html">Make your certificate</a><a class="btn ghost" href="../index.html">More games</a></div><p style="margin:14px 0 0">Enjoyed it? This game is free. <a href="https://buymeacoffee.com/freesites" target="_blank" rel="noopener">☕ Buy me a coffee</a> to help keep it that way.</p></div>';
 }
 document.getElementById('begin').onclick=function(){
   document.getElementById('intro').hidden=true; box.hidden=false; start=Date.now();

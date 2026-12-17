@@ -463,7 +463,7 @@ function finish(){
   ['sw-look','sw-nav','sw-inv'].forEach(function(i){$(i).style.display='none'});$('sw-goal').textContent='';
   var dn={easy:'Elf (easy)',normal:'Reindeer (normal)',hard:'Santa (hard)'}[S.d];
   var beat=S.d==='hard'&&!S.f.untimed&&(S.el+S.pen*60000)<LIMIT;
-  setTimeout(function(){$('sw-panel').innerHTML='<div class="win"><h2>🎄 You escaped Santa’s Workshop!</h2><p>You got the sleigh away just in time. Christmas is saved!</p><p><span class="timer-chip">Time: '+t+'</span> <span class="timer-chip">Hints: '+S.hints+'</span> <span class="timer-chip">'+dn+'</span>'+(beat?' <span class="timer-chip">🕛 Beat midnight!</span>':'')+'</p><div class="btn-row" style="justify-content:center"><a class="btn" href="../../tools/certificate-maker/">Make your certificate</a><button class="btn ghost" id="sw-replay">Play again</button><a class="btn ghost" href="../">More games</a></div></div>';
+  setTimeout(function(){$('sw-panel').innerHTML='<div class="win"><h2>🎄 You escaped Santa’s Workshop!</h2><p>You got the sleigh away just in time. Christmas is saved!</p><p><span class="timer-chip">Time: '+t+'</span> <span class="timer-chip">Hints: '+S.hints+'</span> <span class="timer-chip">'+dn+'</span>'+(beat?' <span class="timer-chip">🕛 Beat midnight!</span>':'')+'</p><div class="btn-row" style="justify-content:center"><a class="btn" href="../../tools/certificate-maker/">Make your certificate</a><button class="btn ghost" id="sw-replay">Play again</button><a class="btn ghost" href="../">More games</a></div><p style="margin:14px 0 0">Enjoyed it? This game is free. <a href="https://buymeacoffee.com/freesites" target="_blank" rel="noopener">☕ Buy me a coffee</a> to help keep it that way.</p></div>';
     $('sw-replay').onclick=restart;$('sw-panel').scrollIntoView({behavior:'smooth',block:'nearest'})},1200);
 }
 root.querySelectorAll('[data-diff]').forEach(function(b){b.onclick=function(){begin(fresh(b.getAttribute('data-diff')))}});
@@ -482,7 +482,7 @@ document.getElementById('sw-walk-btn').onclick=function(){document.getElementByI
 <div><h4>Tools</h4><ul><li><a href="../../tools/escape-room-builder/">Escape room builder</a></li><li><a href="../../tools/christmas-cipher-maker/">Christmas cipher maker</a></li><li><a href="../../tools/escape-room-timer/">Escape room timer</a></li><li><a href="../../tools/certificate-maker/">Certificate maker</a></li></ul></div>
 <div><h4>Guides</h4><ul><li><a href="../../how-to/make-a-christmas-escape-room/">How to make a Christmas escape room</a></li><li><a href="../../how-to/christmas-riddles-with-answers/">30 Christmas riddles with answers</a></li><li><a href="../../about/">About Paul</a></li><li><a href="../../privacy/">Privacy and cookies</a></li><li>hello@christmasescaperoom.co.uk</li></ul></div>
 </div>
-<p class="copyright">© <span id="year">2026</span> Christmas Escape Room · christmasescaperoom.co.uk · Free to use at home, school and work. As an Amazon Associate I earn from qualifying purchases.</p>
+<p class="copyright">© <span id="year">2026</span> Christmas Escape Room · christmasescaperoom.co.uk · Free to use at home, school and work. <a href="https://buymeacoffee.com/freesites" target="_blank" rel="noopener">☕ Buy me a coffee</a> to keep it free. As an Amazon Associate I earn from qualifying purchases.</p>
 </div></footer>
 <script src="../../assets/site.js" defer></script>
 </body>

@@ -205,7 +205,7 @@ function show(){
 function win(){
   clearInterval(tick); bar(); var t=fmt(Date.now()-start);
   try{localStorage.setItem('cer-last',JSON.stringify({game:NAME,time:t}))}catch(e){}
-  box.innerHTML='<div class="win">'+"<div style=\"font-size:3rem\">🚪✨</div><h2>You escaped the workshop!</h2><p>Just in time. The elves wave goodbye as you run out into the snow.</p>"+'<p><span class="timer-chip">Your time: '+t+'</span> <span class="timer-chip">Hints used: '+hints+'</span></p><div class="btn-row" style="justify-content:center"><a class="btn" href="../../tools/certificate-maker/">Make your certificate</a><a class="btn ghost" href="../">More games</a></div></div>';
+  box.innerHTML='<div class="win">'+"<div style=\"font-size:3rem\">🚪✨</div><h2>You escaped the workshop!</h2><p>Just in time. The elves wave goodbye as you run out into the snow.</p>"+'<p><span class="timer-chip">Your time: '+t+'</span> <span class="timer-chip">Hints used: '+hints+'</span></p><div class="btn-row" style="justify-content:center"><a class="btn" href="../../tools/certificate-maker/">Make your certificate</a><a class="btn ghost" href="../">More games</a></div><p style="margin:14px 0 0">Enjoyed it? This game is free. <a href="https://buymeacoffee.com/freesites" target="_blank" rel="noopener">☕ Buy me a coffee</a> to help keep it that way.</p></div>';
 }
 document.getElementById('begin').onclick=function(){
   document.getElementById('intro').hidden=true; box.hidden=false; start=Date.now();
@@ -222,7 +222,7 @@ document.getElementById('reveal').onclick=function(){document.getElementById('an
 <div><h4>Tools</h4><ul><li><a href="../../tools/escape-room-builder/">Escape room builder</a></li><li><a href="../../tools/christmas-cipher-maker/">Christmas cipher maker</a></li><li><a href="../../tools/escape-room-timer/">Escape room timer</a></li><li><a href="../../tools/certificate-maker/">Certificate maker</a></li></ul></div>
 <div><h4>Guides</h4><ul><li><a href="../../how-to/make-a-christmas-escape-room/">How to make a Christmas escape room</a></li><li><a href="../../how-to/christmas-riddles-with-answers/">30 Christmas riddles with answers</a></li><li><a href="../../about/">About Paul</a></li><li><a href="../../privacy/">Privacy and cookies</a></li><li>hello@christmasescaperoom.co.uk</li></ul></div>
 </div>
-<p class="copyright">© <span id="year">2026</span> Christmas Escape Room · christmasescaperoom.co.uk · Free to use at home, school and work. As an Amazon Associate I earn from qualifying purchases.</p>
+<p class="copyright">© <span id="year">2026</span> Christmas Escape Room · christmasescaperoom.co.uk · Free to use at home, school and work. <a href="https://buymeacoffee.com/freesites" target="_blank" rel="noopener">☕ Buy me a coffee</a> to keep it free. As an Amazon Associate I earn from qualifying purchases.</p>
 </div></footer>
 <script src="../../assets/site.js" defer></script>
 </body>
