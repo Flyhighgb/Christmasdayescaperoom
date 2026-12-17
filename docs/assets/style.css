@@ -167,3 +167,8 @@ input:focus,textarea:focus,select:focus{outline:3px solid rgba(201,162,74,.45);b
 .kit-ico{font-size:1.5rem;line-height:1}
 .kit-list small{color:var(--muted)}
 .kit-note{font-size:.8rem;color:var(--muted);margin:0}
+
+.bmc{display:inline-flex;align-items:center;gap:6px;background:#ffdd00;color:#1d1a16!important;font-weight:700;font-size:.9rem;line-height:1;text-decoration:none!important;border-radius:999px;padding:8px 14px;margin-top:6px;box-shadow:0 2px 0 rgba(0,0,0,.18);transition:transform .15s,box-shadow .15s}
+.bmc:hover,.bmc:focus{transform:translateY(-1px);box-shadow:0 4px 10px rgba(0,0,0,.18)}
+footer .bmc,.copyright .bmc{font-size:.8rem;padding:5px 11px;margin:0 2px;vertical-align:middle}
+@media print{.bmc{display:none}}

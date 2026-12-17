@@ -134,7 +134,7 @@ def page(path, title, description, body, crumbs=None, schema=None, active=None, 
 <div><h4>Tools</h4><ul><li><a href="{r}tools/escape-room-builder/index.html">Escape room builder</a></li><li><a href="{r}tools/christmas-cipher-maker/index.html">Christmas cipher maker</a></li><li><a href="{r}tools/escape-room-timer/index.html">Escape room timer</a></li><li><a href="{r}tools/certificate-maker/index.html">Certificate maker</a></li></ul></div>
 <div><h4>Guides</h4><ul><li><a href="{r}how-to/make-a-christmas-escape-room/index.html">How to make a Christmas escape room</a></li><li><a href="{r}how-to/christmas-riddles-with-answers/index.html">30 Christmas riddles with answers</a></li><li><a href="{r}about/index.html">About Paul</a></li><li><a href="{r}privacy/index.html">Privacy and cookies</a></li><li>hello@christmasescaperoom.co.uk</li></ul></div>
 </div>
-<p class="copyright">© <span id="year">2026</span> Christmas Escape Room · christmasescaperoom.co.uk · Free to use at home, school and work. <a href="https://buymeacoffee.com/freesites" target="_blank" rel="noopener">☕ Buy me a coffee</a> to keep it free. As an Amazon Associate I earn from qualifying purchases.</p>
+<p class="copyright">© <span id="year">2026</span> Christmas Escape Room · christmasescaperoom.co.uk · Free to use at home, school and work. <a class="bmc" href="https://buymeacoffee.com/freesites" target="_blank" rel="noopener">☕ Buy me a coffee</a> to keep it free. As an Amazon Associate I earn from qualifying purchases.</p>
 </div></footer>
 <script src="{r}assets/site.js" defer></script>
 </body>

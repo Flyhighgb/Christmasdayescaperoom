@@ -85,7 +85,7 @@ function win(){
   box.innerHTML='<div class="win"><div style="font-size:3rem">🦌🏁</div><h2>All reindeer rescued!</h2><p><span class="timer-chip">Time: '+fmt(secs)+'</span> <span class="timer-chip">Hints: '+h+'</span></p>'+
    '<p><strong>Your team’s finish code:</strong></p><div class="puzzle-box" id="code" style="font-size:1.1rem;letter-spacing:.06em;user-select:all">'+code+'</div>'+
    '<p>Paste it into your <strong>Teams or Zoom chat</strong>, or send it to your host.</p>'+
-   '<div class="btn-row" style="justify-content:center"><button class="btn" id="copy">Copy finish code</button><a class="btn ghost" href="../../tools/certificate-maker/">Make a certificate</a></div><p style="margin:12px 0 0;font-size:.92rem">Enjoyed it? <a href="https://buymeacoffee.com/freesites" target="_blank" rel="noopener">☕ Buy me a coffee</a> to help keep the games free.</p></div>';
+   '<div class="btn-row" style="justify-content:center"><button class="btn" id="copy">Copy finish code</button><a class="btn ghost" href="../../tools/certificate-maker/">Make a certificate</a></div><p style="margin:12px 0 0;font-size:.92rem">Enjoyed it? The games are free. <br><a class="bmc" href="https://buymeacoffee.com/freesites" target="_blank" rel="noopener">☕ Buy me a coffee</a></p></div>';
   document.getElementById('copy').onclick=function(){var b=this;try{navigator.clipboard.writeText(code).then(function(){b.textContent='Copied!'},function(){b.textContent='Select the code above and copy it'})}catch(e){b.textContent='Select the code above and copy it'}};
 }
 document.getElementById('setup').onsubmit=function(e){e.preventDefault();

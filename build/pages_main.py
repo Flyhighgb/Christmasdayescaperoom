@@ -240,7 +240,8 @@ def build():
 <h2>Using our games</h2>
 <p>You’re welcome to use any game at home, in school, in a care home or at a work party. Please link to the page rather than re-uploading the files elsewhere.</p>
 <h2>Support the site</h2>
-<p>Everything here is free, with no sign-ups or paywalls. If a game made your Christmas more fun, you can <a href="https://buymeacoffee.com/freesites" target="_blank" rel="noopener">buy me a coffee ☕</a>. It helps pay for new games next year.</p>
+<p>Everything here is free, with no sign-ups or paywalls. If a game made your Christmas more fun, a coffee helps pay for new games next year.</p>
+<p><a class="bmc" href="https://buymeacoffee.com/freesites" target="_blank" rel="noopener">☕ Buy me a coffee</a></p>
 <h2>Contact</h2>
 <p>Ideas for a new game, or spotted a mistake? Email Paul at <a href="mailto:hello@christmasescaperoom.co.uk">hello@christmasescaperoom.co.uk</a>.</p>
 </div>"""
