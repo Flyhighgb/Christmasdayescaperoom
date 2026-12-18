@@ -1,16 +1,16 @@
 import os, sys
 sys.path.insert(0, os.path.dirname(__file__))
-import pages_main, pages_games, pages_tools, pages_occasions, pages_builder, pages_teamrace, pages_legal, pages_teambuilding, pages_workshop, pages_scrooge_online
+import pages_main, pages_games, pages_tools, pages_occasions, pages_builder, pages_teamrace, pages_legal, pages_teambuilding, pages_workshop, pages_scrooge_online, pages_valentines
 from layout import DOMAIN, OUT
 
-pages_main.build(); pages_games.build(); pages_tools.build(); pages_occasions.build(); pages_builder.build(); pages_teamrace.build(); pages_legal.build(); pages_teambuilding.build(); pages_workshop.build(); pages_scrooge_online.build()
+pages_main.build(); pages_games.build(); pages_tools.build(); pages_occasions.build(); pages_builder.build(); pages_teamrace.build(); pages_legal.build(); pages_teambuilding.build(); pages_workshop.build(); pages_scrooge_online.build(); pages_valentines.build()
 
 urls = []
 for root, dirs, files in os.walk(OUT):
     if "index.html" in files and "/assets" not in root and 'content="noindex' not in open(os.path.join(root, "index.html")).read():
         p = os.path.relpath(root, OUT)
         urls.append("" if p == "." else p + "/")
-LASTMOD = {"play-online/scrooges-safe-online/": "2026-12-16", "printable/scrooges-safe/": "2026-12-16", "printable/advent-calendar/": "2026-12-16", "play-online/escape-santas-workshop/": "2026-12-11", "": "2026-12-16", "play-online/christmas-team-building-games/": "2026-12-10", "play-online/office-party-escape/": "2026-12-10", "play-online/reindeer-team-race/": "2026-12-10", "play-online/": "2026-12-16"}
+LASTMOD = {"valentines/": "2026-12-18", "valentines/cupids-heart-lock/": "2026-12-18", "valentines/escape-room-for-couples/": "2026-12-18", "valentines/escape-room-for-kids/": "2026-12-18", "valentines/galentines-escape-room/": "2026-12-18", "valentines/treasure-hunt-clues/": "2026-12-18", "play-online/scrooges-safe-online/": "2026-12-16", "printable/scrooges-safe/": "2026-12-16", "printable/advent-calendar/": "2026-12-16", "play-online/escape-santas-workshop/": "2026-12-11", "": "2026-12-16", "play-online/christmas-team-building-games/": "2026-12-10", "play-online/office-party-escape/": "2026-12-10", "play-online/reindeer-team-race/": "2026-12-10", "play-online/": "2026-12-16"}
 urls.sort(key=lambda u: (u.count("/"), u))
 pri = lambda u: "1.0" if u == "" else ("0.8" if u.count("/") == 1 else "0.7")
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(
@@ -39,6 +39,13 @@ open(os.path.join(OUT, "llms.txt"), "w").write(
     f"- [Christmas cipher maker]({DOMAIN}/tools/christmas-cipher-maker/): pigpen, Caesar and number codes with printable key.\n"
     f"- [Escape room timer]({DOMAIN}/tools/escape-room-timer/): countdown with hint counter.\n"
     f"- [Certificate maker]({DOMAIN}/tools/certificate-maker/): printable 'You saved Christmas!' certificate.\n\n"
+    f"\n## Valentine's Day\n"
+    f"- [Free Valentine's Day escape rooms]({DOMAIN}/valentines/): hub of free Valentine's escape room games, online and printable.\n"
+    f"- [Cupid's Heart Lock]({DOMAIN}/valentines/cupids-heart-lock/): free animated online Valentine's escape room set in a Paris chocolate shop; 4 puzzles, new box every game, nightly box, 3 difficulties, ages 8+.\n"
+    f"- [Valentine's escape room for couples]({DOMAIN}/valentines/escape-room-for-couples/): free printable 'The Key to My Heart', 4 clue cards leading to a present, code 1402, 20-40 minutes.\n"
+    f"- [Valentine's escape room for kids]({DOMAIN}/valentines/escape-room-for-kids/): free printable 'Cupid's Lost Arrows' for ages 5-9, home or KS1/KS2 classroom, code 214.\n"
+    f"- [Galentine's escape room]({DOMAIN}/valentines/galentines-escape-room/): free printable party escape room for 3-8 friends, code 2143.\n"
+    f"- [Valentine's treasure hunt clues]({DOMAIN}/valentines/treasure-hunt-clues/): 18 printable rhyming clues, 10 for kids and 8 for a partner.\n\n"
     "## Guides\n"
     f"- [How to make a Christmas escape room at home]({DOMAIN}/how-to/make-a-christmas-escape-room/)\n")
 open(os.path.join(OUT, "404.html"), "w").write(open(os.path.join(OUT, "index.html")).read().replace("<head>", "<head>\n<base href=\"/\">", 1).replace("<title>", "<title>Page not found – ", 1).replace('content="index, follow, max-image-preview:large"', 'content="noindex"'))

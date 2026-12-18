@@ -20,6 +20,16 @@ KITS = {
                ("🧩", "Puzzle advent calendars for adults", "puzzle advent calendar adults", "A brain-teaser behind every door"),
                ("🧒", "Escape room advent calendars for kids", "kids escape room advent calendar", "Easier boxed puzzles for children"),
                ("🔐", "Boxed escape room games", "escape room game box family", "Play one in a single evening over Christmas")],
+    "valentine": [("🔒", "Heart-shaped padlocks", "heart shaped padlock combination", "Lock the present or the final box"),
+                  ("🎁", "A lockable gift box", "lockable gift box with combination lock", "The big reveal at the end"),
+                  ("🔦", "UV invisible ink pens", "uv invisible ink pen with light", "Write secret love notes only a torch can read"),
+                  ("✉️", "Red envelopes", "red envelopes small", "Seal each clue so nobody peeks"),
+                  ("🌹", "Rose petals", "artificial rose petals", "Scatter a trail to the first clue"),
+                  ("🍫", "Valentine’s chocolates", "valentines chocolates", "A sweet reward for cracking the code")],
+    "valentine_kids": [("❤️", "Valentine’s stickers", "valentines stickers for kids", "A sticker for every clue they solve"),
+                       ("🔐", "3-digit padlocks", "small 3 digit combination padlock", "Lock Cupid’s box of treats"),
+                       ("✉️", "Red envelopes", "red envelopes small", "Children love opening each clue"),
+                       ("🍬", "Love Hearts sweets", "love hearts sweets", "The treat inside Cupid’s box")],
     "little": [("🔔", "Craft jingle bells", "craft jingle bells", "Hide real bells to find, perfect for Rudolph’s Lost Bells"),
                ("⭐", "Christmas reward stickers", "christmas stickers for kids", "A sticker for every clue they solve"),
                ("✉️", "Christmas envelopes", "christmas envelopes", "Little ones love opening each clue"),
@@ -58,7 +68,7 @@ LOGO = ('<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="13" width="2
         '<circle cx="16" cy="20" r="2.4" fill="#fbf6ec"/><rect x="15" y="21" width="2" height="4" fill="#fbf6ec"/></svg>')
 
 NAV = [("Play online", "play-online/index.html"), ("Printable", "printable/index.html"),
-       ("Tools", "tools/index.html"), ("How to", "how-to/make-a-christmas-escape-room/index.html"),
+       ("Tools", "tools/index.html"), ("Valentine’s", "valentines/index.html"), ("How to", "how-to/make-a-christmas-escape-room/index.html"),
        ("About", "about/index.html")]
 
 
@@ -141,7 +151,7 @@ def page(path, title, description, body, crumbs=None, schema=None, active=None, 
 <div><h4>Christmas Escape Room</h4><p>Free Christmas escape room games for families, classrooms, care homes and office parties. Made in the UK.</p></div>
 <div><h4>Play</h4><ul><li><a href="{r}play-online/index.html">Play online free</a></li><li><a href="{r}play-online/the-missing-sleigh-key/index.html">The Missing Sleigh Key</a></li><li><a href="{r}play-online/reindeer-team-race/index.html">Team game for Microsoft Teams</a></li><li><a href="{r}play-online/christmas-team-building-games/index.html">Team-building games for work</a></li><li><a href="{r}play-online/office-party-escape/index.html">Office party escape room</a></li><li><a href="{r}printable/index.html">Printable games</a></li><li><a href="{r}printable/scrooges-safe/index.html">For adults</a> · <a href="{r}printable/elf-academy-final-exam/index.html">Teens</a></li><li><a href="{r}printable/rudolphs-lost-bells/index.html">Toddlers</a> · <a href="{r}printable/christmas-memory-lane/index.html">Care homes</a></li><li><a href="{r}printable/advent-calendar/index.html">Advent</a> · <a href="{r}printable/christmas-eve/index.html">Christmas Eve</a></li><li><a href="{r}printable/boxing-day/index.html">Boxing Day</a> · <a href="{r}printable/new-years-eve/index.html">New Year’s Eve</a></li><li><a href="{r}printable/ks2-classroom/index.html">KS2 classroom</a> · <a href="{r}play-online/ten-minute-christmas-escape-room/index.html">10-minute game</a></li></ul></div>
 <div><h4>Tools</h4><ul><li><a href="{r}tools/escape-room-builder/index.html">Escape room builder</a></li><li><a href="{r}tools/christmas-cipher-maker/index.html">Christmas cipher maker</a></li><li><a href="{r}tools/escape-room-timer/index.html">Escape room timer</a></li><li><a href="{r}tools/certificate-maker/index.html">Certificate maker</a></li></ul></div>
-<div><h4>Guides</h4><ul><li><a href="{r}how-to/make-a-christmas-escape-room/index.html">How to make a Christmas escape room</a></li><li><a href="{r}how-to/christmas-riddles-with-answers/index.html">30 Christmas riddles with answers</a></li><li><a href="{r}about/index.html">About Paul</a></li><li><a href="{r}privacy/index.html">Privacy and cookies</a></li><li>hello@christmasescaperoom.co.uk</li></ul></div>
+<div><h4>Guides</h4><ul><li><a href="{r}valentines/index.html">💘 Valentine’s escape rooms</a></li><li><a href="{r}how-to/make-a-christmas-escape-room/index.html">How to make a Christmas escape room</a></li><li><a href="{r}how-to/christmas-riddles-with-answers/index.html">30 Christmas riddles with answers</a></li><li><a href="{r}about/index.html">About Paul</a></li><li><a href="{r}privacy/index.html">Privacy and cookies</a></li><li>hello@christmasescaperoom.co.uk</li></ul></div>
 </div>
 <p class="copyright">© <span id="year">2026</span> Christmas Escape Room · christmasescaperoom.co.uk · Free to use at home, school and work. <a class="bmc" href="https://buymeacoffee.com/freesites" target="_blank" rel="noopener">☕ Buy me a coffee</a> to keep it free. As an Amazon Associate I earn from qualifying purchases.</p>
 </div></footer>
