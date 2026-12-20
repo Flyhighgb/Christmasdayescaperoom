@@ -28,12 +28,18 @@ ITEMS=[("default","Free Christmas escape rooms","Play online or print at home","
 ("escape-room-for-couples","The Key to My Heart","Valentine’s escape room for couples · printable","🔐🎁","v"),
 ("escape-room-for-kids","Cupid’s Lost Arrows","Valentine’s escape room for kids · printable","🏹💗","v"),
 ("galentines-escape-room","The Galentine’s Heist","Escape room for friends · printable","🥂💅","v"),
-("treasure-hunt-clues","Valentine’s Treasure Hunt Clues","18 printable rhyming riddles","🗺️💌","v")]
+("treasure-hunt-clues","Valentine’s Treasure Hunt Clues","18 printable rhyming riddles","🗺️💌","v"),
+("easter","Free Easter Escape Rooms","Online & printable · plus egg hunt clues","🐰🥚","e"),
+("easter-golden-egg","The Golden Egg","Free online Easter escape room","🥚✨","e"),
+("easter-escape-room-kids","The Easter Bunny’s Lost Key","Easter escape room for kids · printable","🐰🔐","e"),
+("easter-escape-room-teens","The Great Easter Egg Heist","Easter escape room for teens & adults","🕵️🥚","e"),
+("easter-egg-hunt-clues","Easter Egg Hunt Clues","20 printable rhyming riddles","🧺🐣","e"),
+("easter-egg-hunt-clues-teens","Easter Egg Hunt Clues for Teens","10 tricky printable riddles","🧩🥚","e")]
 def html(t,sub,emo,w,h,th=""):
     big = h>w
-    bg = "radial-gradient(900px 500px at 80% 0%,#a8284e,transparent 60%),#3a0a20" if th=="v" else "radial-gradient(900px 500px at 80% 0%,#1f5a49,transparent 60%),#0c2a22"
-    acc = "#ffb3c6" if th=="v" else "#c9a24a"
-    pill = "#d4243e" if th=="v" else "#b3263a"
+    bg = "radial-gradient(900px 500px at 80% 0%,#a8284e,transparent 60%),#3a0a20" if th=="v" else "radial-gradient(900px 500px at 80% 0%,#6a5aa8,transparent 60%),#2a1f45" if th=="e" else "radial-gradient(900px 500px at 80% 0%,#1f5a49,transparent 60%),#0c2a22"
+    acc = "#ffb3c6" if th=="v" else "#ffe59a" if th=="e" else "#c9a24a"
+    pill = "#d4243e" if th=="v" else "#e8743b" if th=="e" else "#b3263a"
     return f"""<html><body style="margin:0;width:{w}px;height:{h}px;background:{bg};font-family:Georgia,serif;color:#fff;display:flex;flex-direction:column;justify-content:center;padding:0 70px;box-sizing:border-box;position:relative;overflow:hidden">
 <div style="position:absolute;inset:0;opacity:.35;background-image:radial-gradient(#fff 1.4px,transparent 1.7px),radial-gradient(#fff 1px,transparent 1.3px);background-size:90px 90px,140px 140px;background-position:0 0,40px 60px"></div>
 <div style="position:relative">

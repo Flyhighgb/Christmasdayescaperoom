@@ -1,16 +1,16 @@
 import os, sys
 sys.path.insert(0, os.path.dirname(__file__))
-import pages_main, pages_games, pages_tools, pages_occasions, pages_builder, pages_teamrace, pages_legal, pages_teambuilding, pages_workshop, pages_scrooge_online, pages_valentines
+import pages_main, pages_games, pages_tools, pages_occasions, pages_builder, pages_teamrace, pages_legal, pages_teambuilding, pages_workshop, pages_scrooge_online, pages_valentines, pages_easter
 from layout import DOMAIN, OUT
 
-pages_main.build(); pages_games.build(); pages_tools.build(); pages_occasions.build(); pages_builder.build(); pages_teamrace.build(); pages_legal.build(); pages_teambuilding.build(); pages_workshop.build(); pages_scrooge_online.build(); pages_valentines.build()
+pages_main.build(); pages_games.build(); pages_tools.build(); pages_occasions.build(); pages_builder.build(); pages_teamrace.build(); pages_legal.build(); pages_teambuilding.build(); pages_workshop.build(); pages_scrooge_online.build(); pages_valentines.build(); pages_easter.build()
 
 urls = []
 for root, dirs, files in os.walk(OUT):
     if "index.html" in files and "/assets" not in root and 'content="noindex' not in open(os.path.join(root, "index.html")).read():
         p = os.path.relpath(root, OUT)
         urls.append("" if p == "." else p + "/")
-LASTMOD = {"valentines/": "2026-12-18", "valentines/cupids-heart-lock/": "2026-12-18", "valentines/escape-room-for-couples/": "2026-12-18", "valentines/escape-room-for-kids/": "2026-12-18", "valentines/galentines-escape-room/": "2026-12-18", "valentines/treasure-hunt-clues/": "2026-12-18", "play-online/scrooges-safe-online/": "2026-12-16", "printable/scrooges-safe/": "2026-12-16", "printable/advent-calendar/": "2026-12-16", "play-online/escape-santas-workshop/": "2026-12-11", "": "2026-12-16", "play-online/christmas-team-building-games/": "2026-12-10", "play-online/office-party-escape/": "2026-12-10", "play-online/reindeer-team-race/": "2026-12-10", "play-online/": "2026-12-16"}
+LASTMOD = {"easter/": "2026-12-20", "easter/golden-egg/": "2026-12-20", "easter/escape-room-for-kids/": "2026-12-20", "easter/escape-room-for-teens-adults/": "2026-12-20", "easter/egg-hunt-clues/": "2026-12-20", "easter/egg-hunt-clues-for-teens/": "2026-12-20", "valentines/": "2026-12-18", "valentines/cupids-heart-lock/": "2026-12-18", "valentines/escape-room-for-couples/": "2026-12-18", "valentines/escape-room-for-kids/": "2026-12-18", "valentines/galentines-escape-room/": "2026-12-18", "valentines/treasure-hunt-clues/": "2026-12-18", "play-online/scrooges-safe-online/": "2026-12-16", "printable/scrooges-safe/": "2026-12-16", "printable/advent-calendar/": "2026-12-16", "play-online/escape-santas-workshop/": "2026-12-11", "": "2026-12-16", "play-online/christmas-team-building-games/": "2026-12-10", "play-online/office-party-escape/": "2026-12-10", "play-online/reindeer-team-race/": "2026-12-10", "play-online/": "2026-12-16"}
 urls.sort(key=lambda u: (u.count("/"), u))
 pri = lambda u: "1.0" if u == "" else ("0.8" if u.count("/") == 1 else "0.7")
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(
@@ -46,6 +46,13 @@ open(os.path.join(OUT, "llms.txt"), "w").write(
     f"- [Valentine's escape room for kids]({DOMAIN}/valentines/escape-room-for-kids/): free printable 'Cupid's Lost Arrows' for ages 5-9, home or KS1/KS2 classroom, code 214.\n"
     f"- [Galentine's escape room]({DOMAIN}/valentines/galentines-escape-room/): free printable party escape room for 3-8 friends, code 2143.\n"
     f"- [Valentine's treasure hunt clues]({DOMAIN}/valentines/treasure-hunt-clues/): 18 printable rhyming clues, 10 for kids and 8 for a partner.\n\n"
+    f"## Easter\n"
+    f"- [Free Easter escape rooms]({DOMAIN}/easter/): hub of free Easter escape rooms and egg hunt clues, online and printable. Easter Sunday 2027 is 28 March.\n"
+    f"- [The Golden Egg]({DOMAIN}/easter/golden-egg/): free animated online Easter escape room in the Easter Bunny's burrow; 4 puzzles, new egg every game, daily egg, 3 difficulties, ages 6+.\n"
+    f"- [Easter escape room for kids]({DOMAIN}/easter/escape-room-for-kids/): free printable 'The Easter Bunny's Lost Key' for ages 5-9, home or KS1/KS2 classroom, code 758.\n"
+    f"- [Easter escape room for teens and adults]({DOMAIN}/easter/escape-room-for-teens-adults/): free printable 'The Great Easter Egg Heist' with Morse code, grid, algebra and logic, code 3241.\n"
+    f"- [Easter egg hunt clues]({DOMAIN}/easter/egg-hunt-clues/): 20 printable rhyming clues, 12 indoor and 8 outdoor, ages 4-10.\n"
+    f"- [Easter egg hunt clues for teens]({DOMAIN}/easter/egg-hunt-clues-for-teens/): 10 tricky printable clues with codes, anagrams and riddles.\n\n"
     "## Guides\n"
     f"- [How to make a Christmas escape room at home]({DOMAIN}/how-to/make-a-christmas-escape-room/)\n")
 open(os.path.join(OUT, "404.html"), "w").write(open(os.path.join(OUT, "index.html")).read().replace("<head>", "<head>\n<base href=\"/\">", 1).replace("<title>", "<title>Page not found – ", 1).replace('content="index, follow, max-image-preview:large"', 'content="noindex"'))
